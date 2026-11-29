@@ -1,12 +1,12 @@
 {
-  "name": "NEET (UG) CBT Hub",
-  "short_name": "NEET Hub",
-  "description": "Offline NEET (UG) CBT Command Center & Exam Engine",
+  "name": "NEET (UG) CBT MOCKS :-by vishu",
+  "short_name": "NEET MOCKS",
+  "description": "Offline CBT Command Center & Engine :- by vishu",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f172a",
+  "background_color": "#e9d5ff",
   "theme_color": "#0f172a",
   "icons": [
     {
