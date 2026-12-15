@@ -1216,12 +1216,12 @@
         </div>
 
         <div class="metric-card">
-          <div class="metric-label">Active Question Lens</div>
-          <select id="hub-lens-select" class="select" aria-label="Active Question Lens" style="font-weight:800;">
-            <option value="A">Lens A &mdash; Hybrids &amp; Multi-Statement</option>
-            <option value="B">Lens B &mdash; Graphs, Ratios &amp; Clinical</option>
-            <option value="C">Lens C &mdash; Inverse &amp; Assertion-Reason</option>
-            <option value="D">Lens D &mdash; Limiting Cases &amp; Matching</option>
+          <div class="metric-label">Active Paper Profile</div>
+          <select id="hub-lens-select" class="select" aria-label="Active Paper Profile" style="font-weight:800;">
+            <option value="A">Profile A &mdash; Balanced NTA Standard (165m)</option>
+            <option value="B">Profile B &mdash; Physics Shockwave (165m)</option>
+            <option value="C">Profile C &mdash; Lengthy Biology &amp; Traps (165m)</option>
+            <option value="D">Profile D &mdash; Chemistry Curveball (165m)</option>
           </select>
           <div id="hub-lens-desc" class="metric-sub"></div>
         </div>
@@ -1406,7 +1406,7 @@
             <div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px;">
                 <span class="badge badge-primary">Standalone Offline CBT</span>
-                <span id="sa-lens-badge" class="badge badge-purple">Lens A</span>
+                <span id="sa-lens-badge" class="badge badge-purple">Profile A</span>
               </div>
               <h1 id="sa-title" style="margin:0; font-size:24px; letter-spacing:-0.02em;">Mock 01 &mdash; NEET (UG) CBT Exam</h1>
               <div id="sa-lens-desc" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></div>
@@ -1601,7 +1601,7 @@
           <div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong id="res-title" style="font-size:18px;">Mock 01 &mdash; Scorecard</strong>
-              <span id="res-lens-badge" class="badge badge-purple">Lens A</span>
+              <span id="res-lens-badge" class="badge badge-purple">Profile A</span>
             </div>
             <div id="res-meta" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
           </div>
@@ -2115,10 +2115,10 @@
       // LENSES, MISTAKE TAGS & BUILT-IN 12-QUESTION DEMO MOCK (4 INLINE SVGS)
       // =========================================================================
       const LENSES = {
-        A: { title: 'Lens A', desc: 'Multi-concept hybrids (Phy/Chem) + 4-5 statement "How many are correct?" traps (Bio)' },
-        B: { title: 'Lens B', desc: 'Graphs & symbolic ratios (Phy/Chem) + experimental/clinical disruptions (Bio)' },
-        C: { title: 'Lens C', desc: 'Reverse/inverse problems (Phy/Chem) + Assertion-Reason & NCERT table/exception traps (Bio)' },
-        D: { title: 'Lens D', desc: 'Limiting cases, symmetry & mechanisms (Phy/Chem) + 3-column matching & physiological sequences (Bio)' }
+        A: { title: 'Profile A — Balanced NTA Standard', desc: '2026 Benchmark (Phy 65m • Chem 50m • Bio 50m) — Moderate Phy/Chem + Crisp NCERT Bio' },
+        B: { title: 'Profile B — Physics Shockwave', desc: '2025 Benchmark (Phy 75m • Chem 45m • Bio 45m) — Hard Physics (15–16 tough Qs) + Fast Bio/Chem' },
+        C: { title: 'Profile C — Lengthy Biology & Traps', desc: 'Reading-Speed Test (Phy 55m • Chem 45m • Bio 65m) — 25–28 Statement/Match Bio + Clean Phy/Chem' },
+        D: { title: 'Profile D — Chemistry Curveball', desc: 'High-Accuracy Test (Phy 60m • Chem 60m • Bio 45m) — Tricky Org/Inorg/Practical Chem + Fast Bio' }
       };
       const LENS_ORDER = ['A', 'B', 'C', 'D'];
       const MISTAKE_TAGS = ['Silly Mistake', 'Formula Forgot', 'Concept Gap', 'Misread "Not/Incorrect"'];
@@ -2368,7 +2368,7 @@
         const lInfo = LENSES[lensKey] || LENSES.A;
 
         setText('sa-title', `${pack.mockLabel || 'Mock Exam'} — NEET (UG) CBT Exam`);
-        setText('sa-lens-badge', `Lens ${lensKey}`);
+        setText('sa-lens-badge', `Profile ${lensKey}`);
         setText('sa-lens-desc', lInfo.desc);
         setText('sa-q-count', qs.length);
         setText('sa-subj-split', `${p}P • ${c}C • ${b}B`);
@@ -2585,7 +2585,7 @@
           `=== NEXT MOCK BRIEF ===`,
           `mockId: mock_${padded}`,
           `Mock Label: Mock ${padded}`,
-          `Active Lens: ${lens.title} — ${lens.desc}`,
+          `Active Paper Profile: ${lens.title} — ${lens.desc}`,
           ``,
           `STRICT MANUAL SYLLABUS BOUNDARY RULE:`,
           `Generate questions ONLY from the exact syllabus and subtopic limits listed below. Strictly obey any partial-chapter cutoffs (e.g., "Electrostatics up to Electric Field only" means ZERO questions on Gauss Law, Electric Potential, or Capacitors).`
@@ -2762,7 +2762,7 @@
           if (all.length > 0 && loadedPackMeta) {
             quickCard.classList.add('loaded');
             quickBadge.className = 'badge badge-success';
-            quickBadge.textContent = `✓ ${loadedPackMeta.mockLabel} • Lens ${loadedPackMeta.lens} • ${all.length} Qs`;
+            quickBadge.textContent = `✓ ${loadedPackMeta.mockLabel} • Profile ${loadedPackMeta.lens} • ${all.length} Qs`;
             quickBadge.classList.remove('hidden');
             setText('quick-load-sub', `Loaded ${loadedPackMeta.mockLabel} (${p}P • ${c}C • ${b}B) • Timer: ${mins} min. Ready to start immediately!`);
             quickLaunch.textContent = `Launch ${loadedPackMeta.mockLabel} (${all.length} Qs • ${mins} min) →`;
@@ -2818,7 +2818,7 @@
         const pack = buildLoadedMockPack();
         const fname = `${getMockFilePrefix(pack)}_Pack.json`;
         downloadFile(fname, JSON.stringify(pack, null, 2), 'application/json;charset=utf-8');
-        showToast(`Exported ${fname} (${all.length} Qs • Lens ${pack.lens} • ${pack.durationMin} min).`);
+        showToast(`Exported ${fname} (${all.length} Qs • Profile ${pack.lens} • ${pack.durationMin} min).`);
       }
 
       function exportStandaloneExamHtml() {
@@ -2947,7 +2947,7 @@
           loadedPackMeta = { mockId: packId, mockLabel: packLabel, mockNum: hubData.nextMockNum, lens: packLens, durationMin: durMin };
           saveHubData();
           renderHubOverview();
-          showToast(`Quick-loaded ${packLabel} (${totalQs} Qs • Lens ${packLens} • ${durMin} min). Ready to Launch!`);
+          showToast(`Quick-loaded ${packLabel} (${totalQs} Qs • Profile ${packLens} • ${durMin} min). Ready to Launch!`);
         };
         reader.readAsText(file);
       }
@@ -3069,7 +3069,7 @@
         if (!activeExam) return;
         setText('exam-title', activeExam.mockLabel);
         const maxMarks = activeExam.questions.length * 4;
-        setText('exam-subtitle', `${activeExam.questions.length} MCQs • ${maxMarks} Marks (+4 / -1 / 0) • Lens ${activeExam.lens}`);
+        setText('exam-subtitle', `${activeExam.questions.length} MCQs • ${maxMarks} Marks (+4 / -1 / 0) • Profile ${activeExam.lens}`);
         const badge = $('exam-mode-badge');
         if (badge) {
           if (activeExam.isDemo) {
@@ -3555,7 +3555,7 @@
         if (!r) return;
 
         setText('res-title', `${r.mockLabel} — Detailed Scorecard`);
-        setText('res-lens-badge', `Lens ${r.lens}`);
+        setText('res-lens-badge', `Profile ${r.lens}`);
         setText('res-meta', `Submitted ${r.timestamp} • ${r.totalQuestions} Questions • Time Used ${r.timeUsedFormatted} / ${r.totalDurationFormatted}`);
 
         const optWrap = $('res-optin-wrap');
@@ -3835,7 +3835,7 @@
           `Act as my strict NEET (UG) Performance Coach. Audit my completed mock test below and give me a targeted 3-day repair plan + concrete exam-day behavioral fixes.`,
           ``,
           `=== MOCK PERFORMANCE AUDIT ===`,
-          `Mock: ${r.mockLabel} (Lens ${r.lens})`,
+          `Mock: ${r.mockLabel} (Profile ${r.lens})`,
           `Total Score: ${r.totalScore} / ${r.maxScore} | Accuracy: ${r.accuracy}% | Time Used: ${r.timeUsedFormatted}`,
           `Correct: ${r.totalCor} | Incorrect: ${r.totalInc} | Skipped: ${r.totalSkp}`,
           `Time Sinks (>90s & Wrong/Skipped): ${r.tsCount} (Total wasted: ${formatMinSec(r.tsWastedSec)})`,
@@ -3864,7 +3864,7 @@
       function buildResultTxt(r) {
         const lines = [
           '========================================================================',
-          `          NEET (UG) CBT REPORT — ${r.mockLabel.toUpperCase()} (LENS ${r.lens})`,
+          `          NEET (UG) CBT REPORT — ${r.mockLabel.toUpperCase()} (PROFILE ${r.lens})`,
           '========================================================================',
           `Submitted     : ${r.timestamp}`,
           `Total Score   : ${r.totalScore} / ${r.maxScore}`,
@@ -3966,7 +3966,7 @@
           <div class="print-avoid" style="border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
               <div>
-                <h1 style="margin:0; font-size:18px;">NEET (UG) CBT Report &mdash; ${escapeHtml(r.mockLabel)} (Lens ${r.lens})</h1>
+                <h1 style="margin:0; font-size:18px;">NEET (UG) CBT Report &mdash; ${escapeHtml(r.mockLabel)} (Profile ${r.lens})</h1>
                 <div style="font-size:11px; color:#475569; margin-top:2px;">${r.totalQuestions} Questions &bull; Max ${r.maxScore} Marks &bull; Submitted ${escapeHtml(r.timestamp)}</div>
               </div>
               <div style="text-align:right;">
@@ -4022,7 +4022,7 @@
             const tw = document.createElement('div');
             tw.className = 'table-wrap';
             const tbl = document.createElement('table');
-            tbl.innerHTML = '<thead><tr><th>Mock ID</th><th>Date</th><th class="num">Lens</th><th class="num">Score</th><th class="num">Accuracy</th><th class="num">Time Used</th><th class="right">Actions</th></tr></thead><tbody></tbody>';
+            tbl.innerHTML = '<thead><tr><th>Mock ID</th><th>Date</th><th class="num">Profile</th><th class="num">Score</th><th class="num">Accuracy</th><th class="num">Time Used</th><th class="right">Actions</th></tr></thead><tbody></tbody>';
             const tb = tbl.querySelector('tbody');
 
             hubData.history.forEach((m) => {
@@ -4030,7 +4030,7 @@
               tr.innerHTML = `
                 <td><strong>${escapeHtml(m.mockLabel)}</strong> <span class="mono" style="font-size:11px; color:var(--text-subtle);">(${escapeHtml(m.mockId)})</span></td>
                 <td style="font-size:12px; color:var(--text-muted);">${escapeHtml(m.timestamp)}</td>
-                <td class="num"><span class="badge badge-purple">Lens ${m.lens}</span></td>
+                <td class="num"><span class="badge badge-purple">Profile ${m.lens}</span></td>
                 <td class="num"><span class="badge badge-primary">${m.totalScore}/${m.maxScore}</span></td>
                 <td class="num"><span class="badge badge-success">${m.accuracy}%</span></td>
                 <td class="num mono">${m.timeUsedFormatted}</td>
