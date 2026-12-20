@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEET (UG) 2027 Interactive Syllabus Checklist</title>
+<style>
+  :root {
+    --bg: #0c0c12;
+    --bg-elev: rgba(24, 24, 36, 0.78);
+    --bg-card: rgba(22, 22, 33, 0.88);
+    --bg-sub: rgba(14, 14, 22, 0.6);
+    --bg-input: #12121b;
+    --border: rgba(196, 181, 253, 0.14);
+    --border-strong: rgba(196, 181, 253, 0.28);
+    --text: #f3f1fa;
+    --text-muted: #a49fc0;
+    --text-dim: #736e8c;
+    --accent: #b794f6;
+    --accent-bright: #d4bffc;
+    --accent-soft: rgba(183, 148, 246, 0.16);
+    --accent-glow: rgba(183, 148, 246, 0.28);
+    --hw-bg: rgba(245, 158, 11, 0.10);
+    --hw-border: #f59e0b;
+    --hw-text: #fbbf24;
+    --hw-badge: rgba(245, 158, 11, 0.18);
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f5f3fa;
+    --bg-elev: rgba(255, 255, 255, 0.92);
+    --bg-card: #ffffff;
+    --bg-sub: #f8f6fc;
+    --bg-input: #ffffff;
+    --border: rgba(91, 63, 168, 0.14);
+    --border-strong: rgba(91, 63, 168, 0.30);
+    --text: #1c1829;
+    --text-muted: #5a5370;
+    --text-dim: #7f7896;
+    --accent: #7c3aed;
+    --accent-bright: #6d28d9;
+    --accent-soft: rgba(124, 58, 237, 0.10);
+    --accent-glow: rgba(124, 58, 237, 0.18);
+    --hw-bg: #fffbeb;
+    --hw-border: #d97706;
+    --hw-text: #b45309;
+    --hw-badge: rgba(217, 119, 6, 0.14);
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.10);
+    --shadow: 0 8px 24px rgba(34, 21, 68, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(183, 148, 246, 0.14), transparent 60%),
+      radial-gradient(700px 400px at -5% 10%, rgba(139, 92, 246, 0.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px 80px;
+  }
+
+  /* Header */
+  header {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 24px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .title-block h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .title-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    border: 1px solid var(--border-strong);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .subtitle {
+    margin: 5px 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .save-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--ok);
+    background: var(--ok-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .save-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  button, .btn {
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-sub);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+
+  button:active { transform: translateY(0); }
+
+  button.primary {
+    background: var(--accent);
+    color: #110d1b;
+    border-color: transparent;
+  }
+  html[data-theme="light"] button.primary { color: #ffffff; }
+  button.primary:hover {
+    background: var(--accent-bright);
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+
+  button.edit-active {
+    background: var(--hw-badge);
+    border-color: var(--hw-border);
+    color: var(--hw-text);
+  }
+
+  button.danger:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .candidate-input {
+    font-family: inherit;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px dashed transparent;
+    border-radius: 6px;
+    padding: 2px 6px;
+    margin-left: -6px;
+    margin-top: 4px;
+    width: min(100%, 420px);
+  }
+  .candidate-input:hover, .candidate-input:focus {
+    border-color: var(--border-strong);
+    background: var(--bg-input);
+    color: var(--text);
+    outline: none;
+  }
+
+  /* Summary dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .stat-card.active-filter {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .stat-card.hw-card.active-filter {
+    border-color: var(--hw-border);
+    box-shadow: 0 0 0 2px var(--hw-badge);
+  }
+
+  .stat-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .stat-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin: 5px 0 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .stat-sub {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-dim);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(128, 120, 160, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8b5cf6, var(--accent-bright));
+    transition: width 0.25s ease;
+  }
+
+  .progress-fill.ok {
+    background: linear-gradient(90deg, #10b981, #34d399);
+  }
+
+  .progress-fill.hw {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+  }
+
+  /* Sticky Filter Bar */
+  .toolbar {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .search-wrap {
+    flex: 1 1 220px;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--text);
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px 8px 34px;
+    outline: none;
+  }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-size: 0.78rem;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+  }
+  .pill.hw-pill.active {
+    background: var(--hw-badge);
+    border-color: var(--hw-border);
+    color: var(--hw-text);
+  }
+
+  /* Edit Banner */
+  .edit-banner {
+    display: none;
+    background: var(--hw-bg);
+    border: 1px solid var(--hw-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    color: var(--hw-text);
+    margin-bottom: 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  body.edit-mode .edit-banner { display: flex; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: -4px 0 14px 4px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-hw {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--hw-bg);
+    border-left: 3px solid var(--hw-border);
+    border-top: 1px solid rgba(245, 158, 11, 0.35);
+    border-right: 1px solid rgba(245, 158, 11, 0.35);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+  }
+
+  /* Subject sections */
+  .subject-section {
+    margin-bottom: 28px;
+  }
+
+  .subject-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 4px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  .subject-title {
+    font-size: 1.25rem;
+    font-weight: 780;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .subject-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Unit Cards */
+  .unit-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.16s ease, opacity 0.16s ease;
+  }
+
+  .unit-card.high-weightage {
+    background: linear-gradient(90deg, var(--hw-bg), var(--bg-card) 42%);
+    border-left: 4px solid var(--hw-border);
+  }
+
+  .unit-card.completed {
+    border-color: rgba(52, 211, 153, 0.36);
+  }
+
+  .unit-card.completed .unit-title-text {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--ok);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .unit-header {
+    padding: 13px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* Custom Accessible Clickable Checkbox */
+  .chk-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .chk-wrap input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .chk-box {
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
+    border: 2px solid var(--border-strong);
+    background: var(--bg-input);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.14s ease;
+  }
+
+  .chk-wrap:hover .chk-box {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .chk-wrap input:focus-visible + .chk-box {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+
+  .chk-box svg {
+    width: 14px;
+    height: 14px;
+    stroke: #0e0c14;
+    stroke-width: 3.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.14s ease;
+  }
+
+  html[data-theme="light"] .chk-box svg { stroke: #ffffff; }
+
+  .chk-wrap input:checked + .chk-box {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+
+  .chk-wrap.unit-main input:checked + .chk-box {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+
+  .chk-wrap.sub-chk .chk-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    margin-top: 2px;
+  }
+  .chk-wrap.sub-chk .chk-box svg {
+    width: 11px;
+    height: 11px;
+    stroke-width: 3.2;
+  }
+  .chk-wrap.sub-chk input:checked + .chk-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .chk-wrap.rev-chk .chk-box {
+    width: 17px;
+    height: 17px;
+    border-radius: 5px;
+  }
+  .chk-wrap.rev-chk .chk-box svg {
+    width: 10px;
+    height: 10px;
+  }
+  .chk-wrap.rev-chk input:checked + .chk-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .chk-wrap input:checked + .chk-box svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .unit-main-info {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .unit-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 3px;
+  }
+
+  .unit-code {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+
+  .unit-section-tag {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .hw-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--hw-text);
+    background: var(--hw-badge);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .hw-toggle-btn {
+    display: none;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-input);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+  }
+  .hw-toggle-btn.is-hw {
+    color: var(--hw-text);
+    border-color: var(--hw-border);
+    border-style: solid;
+    background: var(--hw-badge);
+  }
+  body.edit-mode .hw-toggle-btn { display: inline-flex; }
+  body.edit-mode .hw-badge.static-only { display: none; }
+
+  .unit-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .unit-title-text {
+    font-size: 1.03rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .unit-progress-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .unit-progress-mini .progress-track {
+    width: 110px;
+    height: 5px;
+  }
+
+  .unit-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .rev-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .rev-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .date-input {
+    font-family: inherit;
+    font-size: 0.76rem;
+    color: var(--text);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 7px;
+    color-scheme: dark;
+  }
+  html[data-theme="light"] .date-input { color-scheme: light; }
+  .date-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .collapse-btn {
+    padding: 5px 8px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    border-color: var(--border);
+    background: transparent;
+  }
+
+  /* Editable inline fields in Edit Mode */
+  .inline-edit {
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg-input);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 3px 7px;
+    outline: none;
+  }
+
+  .unit-title-input {
+    font-size: 0.98rem;
+    font-weight: 700;
+    flex: 1 1 220px;
+    min-width: 180px;
+  }
+  .unit-code-input {
+    font-size: 0.74rem;
+    width: 78px;
+    font-weight: 700;
+  }
+  .unit-sec-input {
+    font-size: 0.74rem;
+    width: 170px;
+  }
+
+  /* Body / subtopics */
+  .unit-body {
+    padding: 4px 16px 14px 51px;
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.08);
+  }
+  html[data-theme="light"] .unit-body {
+    background: rgba(124, 58, 237, 0.02);
+  }
+  .unit-card.collapsed .unit-body { display: none; }
+
+  .subtopic-list {
+    list-style: none;
+    margin: 8px 0 10px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .subtopic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.87rem;
+    color: var(--text);
+    padding: 4px 6px;
+    border-radius: 8px;
+    transition: background 0.12s ease;
+  }
+  .subtopic-item:hover {
+    background: var(--accent-soft);
+  }
+
+  .subtopic-text {
+    flex: 1;
+    cursor: pointer;
+    word-break: break-word;
+  }
+
+  .subtopic-item.done .subtopic-text {
+    color: var(--text-dim);
+    text-decoration: line-through;
+    text-decoration-color: rgba(183, 148, 246, 0.55);
+  }
+
+  .subtopic-edit-input {
+    flex: 1;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    resize: vertical;
+    min-height: 30px;
+  }
+
+  .del-btn {
+    display: none;
+    padding: 2px 7px;
+    font-size: 0.78rem;
+    color: var(--danger);
+    border-color: rgba(248, 113, 113, 0.3);
+    background: var(--danger-soft);
+    flex-shrink: 0;
+  }
+  body.edit-mode .del-btn { display: inline-flex; }
+
+  .add-sub-btn {
+    display: none;
+    font-size: 0.76rem;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border-style: dashed;
+    color: var(--accent-bright);
+  }
+  body.edit-mode .add-sub-btn { display: inline-flex; }
+
+  .add-unit-btn {
+    display: none;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    border-style: dashed;
+    color: var(--accent-bright);
+    margin-top: 6px;
+  }
+  body.edit-mode .add-unit-btn { display: inline-flex; }
+
+  /* Notes input inside each unit */
+  .unit-notes-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .unit-notes-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-top: 7px;
+    width: 44px;
+    flex-shrink: 0;
+  }
+  .unit-notes {
+    flex: 1;
+    font-family: inherit;
+    font-size: 0.82rem;
+    color: var(--text);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-height: 32px;
+    resize: vertical;
+  }
+  .unit-notes:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .unit-notes::placeholder { color: var(--text-dim); }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+  }
+
+  /* Footer note */
+  .footer-note {
+    margin-top: 28px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    text-align: center;
+    padding: 12px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1c1829;
+    color: #f3f1fa;
+    border: 1px solid var(--accent);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 4, 10, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 90;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    background: #181624;
+    color: #f3f1fa;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  html[data-theme="light"] .modal {
+    background: #ffffff;
+    color: #1c1829;
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .modal p { margin: 0 0 18px; font-size: 0.88rem; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* Mobile */
+  @media (max-width: 680px) {
+    .container { padding: 12px 10px 60px; }
+    .unit-body { padding: 4px 12px 12px 14px; }
+    .unit-controls { margin-left: 35px; width: calc(100% - 35px); }
+    .toolbar { position: static; }
+  }
+
+  /* Print styles */
+  @media print {
+    :root {
+      --bg: #ffffff;
+      --bg-card: #ffffff;
+      --bg-sub: #ffffff;
+      --bg-input: #ffffff;
+      --border: #d4d0e0;
+      --border-strong: #9ca3af;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-dim: #6b7280;
+      --accent: #6d28d9;
+      --accent-soft: #f3e8ff;
+      --hw-bg: #fffbeb;
+      --hw-border: #d97706;
+      --hw-text: #92400e;
+      --hw-badge: #fef3c7;
+      --ok: #059669;
+    }
+    body { background: #fff !important; color: #111 !important; }
+    .toolbar, .header-actions, .collapse-btn, .add-sub-btn, .add-unit-btn, .del-btn, .edit-banner, .toast, .footer-note, .save-status { display: none !important; }
+    header { box-shadow: none !important; border: 1px solid #ccc; background: #fff !important; }
+    .unit-card { break-inside: avoid; box-shadow: none !important; margin-bottom: 8px; }
+    .unit-card.collapsed .unit-body { display: block !important; }
+    .unit-card.high-weightage { background: #fffbeb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chk-wrap input:checked + .chk-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .unit-notes { border: 1px solid #d1d5db; }
+    .date-input { border: 1px solid #d1d5db; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="title-block">
+        <h1>
+          <span id="appTitle">NEET (UG) 2027 Syllabus Checklist</span>
+          <span class="title-badge">Interactive &amp; Editable</span>
+        </h1>
+        <p class="subtitle" id="appSubtitle">Complete Official Baseline · 50 Units (NMC Notice 22 Dec 2025 / NTA Notice 08 Jan 2026)</p>
+        <input class="candidate-input" id="candidateNote" type="text" aria-label="Study tracker header note" placeholder="Add name / target exam note..." />
+      </div>
+      <div class="save-status" id="saveStatus" title="Changes auto-save in your browser">
+        <span class="save-dot"></span>
+        <span id="saveText">Auto-saved</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="editModeBtn" type="button" title="Edit unit titles, sub-topics, High Weightage tags, or add/delete items">✏️ Edit Syllabus</button>
+      <button id="saveHtmlBtn" type="button" class="primary" title="Downloads a fresh .html file with all your current ticks, notes, and edits embedded inside">💾 Download Saved HTML</button>
+      <button id="exportJsonBtn" type="button" title="Backup progress as a JSON file">📤 Export JSON</button>
+      <button id="importJsonBtn" type="button" title="Restore progress from a JSON file">📥 Import JSON</button>
+      <input type="file" id="importFileInput" accept=".json" style="display:none" />
+      <button id="printBtn" type="button" title="Print or Save as PDF">🖨 Print / PDF</button>
+      <button id="themeBtn" type="button" title="Switch Dark / Light theme">☀️ Light</button>
+      <button id="resetBtn" type="button" class="danger" title="Reset checklist back to default">↺ Reset</button>
+    </div>
+  </header>
+
+  <section class="stats-grid" id="statsGrid" aria-label="Progress summary"></section>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="searchInput" placeholder="Search chapters, concepts, or formulas (e.g., Gauss, KMnO4, Lac operon)..." />
+    </div>
+    <div class="pills" id="subjectPills">
+      <button type="button" class="pill active" data-subject="all">All</button>
+      <button type="button" class="pill" data-subject="physics">Physics</button>
+      <button type="button" class="pill" data-subject="chemistry">Chemistry</button>
+      <button type="button" class="pill" data-subject="biology">Biology</button>
+    </div>
+    <div class="pills" id="statusPills">
+      <button type="button" class="pill active" data-status="all">All Status</button>
+      <button type="button" class="pill hw-pill" data-status="hw">★ High Weightage</button>
+      <button type="button" class="pill" data-status="pending">Pending</button>
+      <button type="button" class="pill" data-status="done">Done</button>
+      <button type="button" class="pill" data-status="unrevised">Needs Rev</button>
+    </div>
+    <button type="button" id="toggleAllCollapseBtn" title="Expand or collapse all sub-topics">↕ Collapse All</button>
+  </div>
+
+  <div class="edit-banner">
+    <span><strong>Edit Mode ON:</strong> Click any unit title, code, section, sub-topic, or High Weightage pill to edit directly. You can also add or delete items. Changes save automatically.</span>
+    <button type="button" id="doneEditingBtn" class="primary">✓ Done Editing</button>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="swatch-hw"></span> High Weightage unit (23 total by default · customizable in Edit Mode)</span>
+    <span class="legend-item">Tip: Ticking a unit box checks all its sub-topics. Ticking all sub-topics marks the unit Done. Use <strong>Download Saved HTML</strong> to carry ticks/edits to another device.</span>
+  </div>
+
+  <main id="syllabusRoot"></main>
+
+  <div class="footer-note">
+    Source baseline: NTA Public Notice (08 Jan 2026) &amp; NMC UGMEB Syllabus Notice (22 Dec 2025) for NEET (UG)-2026. Check <em>nmc.org.in</em> and <em>neet.nta.nic.in</em> if a separate 2027 update notice is issued.
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">Confirm action</h3>
+    <p id="modalMessage">Are you sure?</p>
+    <div class="modal-actions">
+      <button type="button" id="modalCancelBtn">Cancel</button>
+      <button type="button" id="modalConfirmBtn" class="danger">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script id="default-syllabus" type="application/json">{"title": "NEET (UG) 2027 Syllabus Checklist", "subtitle": "Complete Official Baseline · 50 Units (NMC Notice 22 Dec 2025 / NTA Notice 08 Jan 2026)", "candidateNote": "Gracy · NEET (UG) 2027 Preparation", "subjects": [{"id": "physics", "name": "Physics", "icon": "⚛", "units": [{"id": "phy-1", "code": "Unit 1", "title": "Physics and Measurement", "section": "Mechanics & Fundamentals", "highWeightage": false, "subtopics": ["Units of measurement, System of Units, SI Units, fundamental and derived units", "Least count, significant figures, errors in measurements", "Dimensions of physical quantities, dimensional analysis, and its applications"]}, {"id": "phy-2", "code": "Unit 2", "title": "Kinematics", "section": "Mechanics & Fundamentals", "highWeightage": false, "subtopics": ["Frame of reference, motion in a straight line, position-time graph, speed and velocity", "Uniform and non-uniform motion, average speed, instantaneous velocity, uniformly accelerated motion, v-t & x-t graphs, kinematic relations", "Scalars and vectors: addition, subtraction, scalar & vector products, unit vector, resolution of a vector", "Relative velocity, motion in a plane, projectile motion, uniform circular motion"]}, {"id": "phy-3", "code": "Unit 3", "title": "Laws of Motion", "section": "Mechanics & Fundamentals", "highWeightage": false, "subtopics": ["Force and inertia, Newton's First, Second, and Third laws of motion, momentum, impulse", "Law of conservation of linear momentum and its applications; equilibrium of concurrent forces", "Static and kinetic friction, laws of friction, rolling friction", "Dynamics of uniform circular motion: centripetal force (vehicle on level circular road, vehicle on banked road)"]}, {"id": "phy-4", "code": "Unit 4", "title": "Work, Energy, and Power", "section": "Mechanics & Fundamentals", "highWeightage": false, "subtopics": ["Work done by constant and variable force; kinetic & potential energies, work-energy theorem, power", "Potential energy of a spring, conservation of mechanical energy, conservative and non-conservative forces", "Motion in a vertical circle", "Elastic and inelastic collisions in one and two dimensions"]}, {"id": "phy-5", "code": "Unit 5", "title": "Rotational Motion", "section": "Mechanics & Fundamentals", "highWeightage": true, "subtopics": ["Centre of mass of a two-particle system and centre of mass of a rigid body", "Moment of a force (torque), angular momentum, conservation of angular momentum and its applications", "Moment of inertia, radius of gyration, MI of simple geometrical objects, parallel and perpendicular axes theorems and applications", "Equilibrium of rigid bodies, rigid body rotation and equations of rotational motion, comparison of linear and rotational motions"]}, {"id": "phy-6", "code": "Unit 6", "title": "Gravitation", "section": "Mechanics & Fundamentals", "highWeightage": false, "subtopics": ["Universal law of gravitation; acceleration due to gravity and its variation with altitude and depth", "Kepler's laws of planetary motion", "Gravitational potential energy and gravitational potential", "Escape velocity; motion of a satellite (orbital velocity, time period, and energy)"]}, {"id": "phy-7", "code": "Unit 7", "title": "Properties of Solids and Liquids", "section": "Properties of Matter & Thermal", "highWeightage": false, "subtopics": ["Elastic behaviour, stress-strain relationship, Hooke's law; Young's modulus, bulk modulus, modulus of rigidity", "Pressure due to a fluid column, Pascal's law and applications, effect of gravity on fluid pressure", "Viscosity, Stokes' law, terminal velocity, streamline & turbulent flow, critical velocity, Bernoulli's principle and applications", "Surface energy & surface tension, angle of contact, excess pressure across a curved surface (drops, bubbles, capillary rise)", "Heat, temperature, thermal expansion, specific heat capacity, calorimetry, change of state, latent heat", "Heat transfer: conduction, convection, and radiation"]}, {"id": "phy-8", "code": "Unit 8", "title": "Thermodynamics", "section": "Properties of Matter & Thermal", "highWeightage": false, "subtopics": ["Thermal equilibrium, zeroth law of thermodynamics, concept of temperature", "Heat, work, and internal energy; first law of thermodynamics; isothermal and adiabatic processes", "Second law of thermodynamics: reversible and irreversible processes"]}, {"id": "phy-9", "code": "Unit 9", "title": "Kinetic Theory of Gases", "section": "Properties of Matter & Thermal", "highWeightage": false, "subtopics": ["Equation of state of a perfect gas, work done on compressing a gas", "Kinetic theory assumptions, concept of pressure, kinetic interpretation of temperature, RMS speed of gas molecules", "Degrees of freedom, law of equipartition of energy and specific heat capacities of gases, mean free path, Avogadro's number"]}, {"id": "phy-10", "code": "Unit 10", "title": "Oscillations and Waves", "section": "Oscillations & Waves", "highWeightage": false, "subtopics": ["Periodic motion: time period, frequency, displacement as a function of time, periodic functions", "SHM and its equation, phase, oscillations of a spring (restoring force, force constant), energy in SHM (KE & PE)", "Simple pendulum: derivation of expression for its time period", "Wave motion: longitudinal and transverse waves, speed of travelling wave, displacement relation for progressive wave", "Superposition principle, reflection of waves, standing waves in strings & organ pipes (fundamental mode & harmonics), beats"]}, {"id": "phy-11", "code": "Unit 11", "title": "Electrostatics", "section": "Electromagnetism", "highWeightage": true, "subtopics": ["Electric charges, conservation of charge, Coulomb's law (two & multiple charges), superposition principle, continuous charge distribution", "Electric field, field due to point charge, field lines, electric dipole, field due to dipole, torque on dipole in uniform field", "Electric flux, Gauss's law & applications (infinitely long straight wire, infinite plane sheet, thin spherical shell)", "Electric potential (point charge, dipole, system of charges), potential difference, equipotential surfaces, electrostatic PE (two charges & dipole)", "Conductors & insulators, dielectrics & electric polarization; capacitors (series/parallel), parallel plate capacitor (with/without dielectric), energy stored"]}, {"id": "phy-12", "code": "Unit 12", "title": "Current Electricity", "section": "Electromagnetism", "highWeightage": true, "subtopics": ["Electric current, drift velocity, mobility & relation with current, Ohm's law, resistance, V-I characteristics (ohmic & non-ohmic)", "Electrical energy & power, resistivity & conductivity, series/parallel resistors, temperature dependence of resistance", "Internal resistance, terminal potential difference & EMF of a cell, series & parallel combinations of cells", "Kirchhoff's laws and their applications, Wheatstone bridge, Metre bridge"]}, {"id": "phy-13", "code": "Unit 13", "title": "Magnetic Effects of Current and Magnetism", "section": "Electromagnetism", "highWeightage": true, "subtopics": ["Biot-Savart law (circular loop); Ampere's law (infinitely long straight wire & solenoid)", "Force on moving charge in uniform B & E fields; force on current-carrying conductor; force between parallel currents (definition of ampere)", "Torque on a current loop in uniform B field; moving coil galvanometer, sensitivity, conversion to ammeter & voltmeter", "Current loop as magnetic dipole & dipole moment; bar magnet as equivalent solenoid, field lines, axial & equatorial field, torque in uniform B field", "Para-, dia- and ferromagnetic substances with examples; effect of temperature on magnetic properties"]}, {"id": "phy-14", "code": "Unit 14", "title": "Electromagnetic Induction and Alternating Currents", "section": "Electromagnetism", "highWeightage": false, "subtopics": ["Faraday's law, induced EMF & current, Lenz's law, eddy currents, self and mutual inductance", "Alternating currents: peak & RMS values, reactance & impedance, LCR series circuit, resonance, power in AC circuits, wattless current", "AC generator and transformer"]}, {"id": "phy-15", "code": "Unit 15", "title": "Electromagnetic Waves", "section": "Electromagnetism", "highWeightage": false, "subtopics": ["Displacement current, electromagnetic waves and their characteristics, transverse nature of EM waves", "Electromagnetic spectrum (radio, microwaves, IR, visible, UV, X-rays, gamma rays) and applications of EM waves"]}, {"id": "phy-16", "code": "Unit 16", "title": "Optics", "section": "Optics & Modern Physics", "highWeightage": true, "subtopics": ["Reflection of light, spherical mirrors, mirror formula", "Refraction at plane & spherical surfaces, thin lens formula & lens maker's formula, total internal reflection and applications", "Magnification, power of a lens, combination of thin lenses in contact, refraction through a prism", "Microscope and astronomical telescope (reflecting & refracting) and their magnifying powers", "Wave optics: wavefront & Huygens' principle; laws of reflection and refraction using Huygens' principle", "Interference, Young's double-slit experiment & fringe width expression, coherent sources, sustained interference", "Diffraction due to a single slit, width of central maximum", "Polarization, plane-polarized light, Brewster's law, uses of plane-polarized light and Polaroid"]}, {"id": "phy-17", "code": "Unit 17", "title": "Dual Nature of Matter and Radiation", "section": "Optics & Modern Physics", "highWeightage": false, "subtopics": ["Dual nature of radiation, photoelectric effect, Hertz & Lenard's observations, Einstein's photoelectric equation, particle nature of light", "Matter waves: wave nature of particle, de Broglie relation"]}, {"id": "phy-18", "code": "Unit 18", "title": "Atoms and Nuclei", "section": "Optics & Modern Physics", "highWeightage": true, "subtopics": ["Alpha-particle scattering experiment, Rutherford's model, Bohr model, energy levels, hydrogen spectrum", "Composition & size of nucleus, atomic masses, mass-energy relation, mass defect, binding energy per nucleon vs mass number, nuclear fission & fusion"]}, {"id": "phy-19", "code": "Unit 19", "title": "Electronic Devices", "section": "Optics & Modern Physics", "highWeightage": true, "subtopics": ["Semiconductors; semiconductor diode (I-V characteristics in forward & reverse bias); diode as a rectifier", "I-V characteristics of LED, photodiode, solar cell, and Zener diode; Zener diode as a voltage regulator", "Logic gates (OR, AND, NOT, NAND, and NOR)"]}, {"id": "phy-20", "code": "Unit 20", "title": "Experimental Skills (18 Experiments)", "section": "Practical Physics", "highWeightage": false, "subtopics": ["1. Vernier calipers: internal/external diameter and depth of a vessel", "2. Screw gauge: thickness/diameter of thin sheet/wire", "3. Simple pendulum: dissipation of energy (A² vs time graph)", "4. Metre scale: mass of a given object by principle of moments", "5. Young's modulus of elasticity of the material of a metallic wire", "6. Surface tension of water by capillary rise and effect of detergents", "7. Coefficient of viscosity of a viscous liquid (terminal velocity of spherical body)", "8. Speed of sound in air at room temperature using a resonance tube", "9. Specific heat capacity of a given (i) solid and (ii) liquid by method of mixtures", "10. Resistivity of the material of a given wire using a metre bridge", "11. Resistance of a given wire using Ohm's law", "12. Resistance and figure of merit of a galvanometer by half-deflection method", "13. Focal length of (i) convex mirror, (ii) concave mirror, and (iii) convex lens (parallax method)", "14. Angle of deviation vs angle of incidence plot for a triangular prism", "15. Refractive index of a glass slab using a travelling microscope", "16. Characteristic curves of a p-n junction diode in forward and reverse bias", "17. Characteristic curves of a Zener diode and finding reverse breakdown voltage", "18. Identification of diode, LED, resistor, and capacitor from a mixed collection"]}]}, {"id": "chemistry", "name": "Chemistry", "icon": "⚗", "units": [{"id": "che-1", "code": "Unit 1", "title": "Some Basic Concepts in Chemistry", "section": "Physical Chemistry", "highWeightage": false, "subtopics": ["Matter & its nature, Dalton's atomic theory (atom, molecule, element, compound), laws of chemical combination", "Atomic & molecular masses, mole concept, molar mass, percentage composition, empirical & molecular formulae, chemical equations & stoichiometry"]}, {"id": "che-2", "code": "Unit 2", "title": "Atomic Structure", "section": "Physical Chemistry", "highWeightage": false, "subtopics": ["Nature of electromagnetic radiation, photoelectric effect, spectrum of the hydrogen atom", "Bohr model of hydrogen atom: postulates, derivations of energy & radii of orbits, limitations", "Dual nature of matter, de Broglie's relationship, Heisenberg uncertainty principle", "Quantum mechanics & quantum mechanical model; orbitals as one-electron wave functions (ψ and ψ² vs r for 1s and 2s)", "Quantum numbers (principal, angular momentum, magnetic, spin) & significance; shapes of s, p, and d orbitals", "Aufbau principle, Pauli's exclusion principle, Hund's rule, electronic configuration, stability of half-/completely filled orbitals"]}, {"id": "che-3", "code": "Unit 3", "title": "Chemical Bonding and Molecular Structure", "section": "Physical Chemistry", "highWeightage": true, "subtopics": ["Kossel-Lewis approach to chemical bond formation, concept of ionic and covalent bonds", "Ionic bonding: formation, factors affecting formation, calculation of lattice enthalpy", "Covalent bonding: electronegativity, Fajan's rule, dipole moment, VSEPR theory and shapes of simple molecules", "Valence Bond Theory: important features, hybridization (s, p, and d orbitals), resonance", "Molecular Orbital Theory: LCAOs, bonding/antibonding MOs, σ & π bonds, homonuclear diatomic configurations, bond order, length & energy", "Elementary idea of metallic bonding; hydrogen bonding and its applications"]}, {"id": "che-4", "code": "Unit 4", "title": "Chemical Thermodynamics", "section": "Physical Chemistry", "highWeightage": true, "subtopics": ["System and surroundings, extensive and intensive properties, state functions, types of processes", "First law: work, heat, internal energy & enthalpy, heat capacity, molar heat capacity, Hess's law of constant heat summation", "Enthalpies of bond dissociation, combustion, formation, atomization, sublimation, phase transition, hydration, ionization & solution", "Second law: spontaneity of processes, ΔS of universe & ΔG of system criteria, ΔG° and equilibrium constant"]}, {"id": "che-5", "code": "Unit 5", "title": "Solutions", "section": "Physical Chemistry", "highWeightage": false, "subtopics": ["Concentration terms: molality, molarity, mole fraction, percentage (by volume and mass)", "Vapour pressure & Raoult's law, ideal and non-ideal solutions, vapour pressure–composition plots", "Colligative properties: relative lowering of vapour pressure, depression of freezing point, elevation of boiling point, osmotic pressure", "Molecular mass determination from colligative properties, abnormal molar mass, van't Hoff factor & significance"]}, {"id": "che-6", "code": "Unit 6", "title": "Equilibrium", "section": "Physical Chemistry", "highWeightage": true, "subtopics": ["Dynamic equilibrium; physical equilibria (solid-liquid, liquid-gas, solid-gas), Henry's law & general characteristics", "Chemical equilibrium: law of chemical equilibrium, Kp & Kc, ΔG and ΔG°, factors affecting equilibrium, Le Chatelier's principle", "Ionic equilibrium: weak/strong electrolytes, Arrhenius/Brønsted-Lowry/Lewis concepts, multistage ionization & ionization constants", "Ionization of water, pH scale, common ion effect, hydrolysis of salts & pH, solubility & solubility product (Ksp), buffer solutions"]}, {"id": "che-7", "code": "Unit 7", "title": "Redox Reactions and Electrochemistry", "section": "Physical Chemistry", "highWeightage": true, "subtopics": ["Electronic concepts of oxidation/reduction, oxidation number & assignment rules, balancing redox reactions", "Electrolytic & metallic conduction, molar conductivities & variation with concentration, Kohlrausch's law & applications", "Electrolytic & galvanic cells, electrodes, standard electrode potential, half-cell/cell reactions, EMF, Nernst equation & applications", "Relationship between cell potential and Gibbs energy change; dry cell, lead accumulator, and fuel cells"]}, {"id": "che-8", "code": "Unit 8", "title": "Chemical Kinetics", "section": "Physical Chemistry", "highWeightage": false, "subtopics": ["Rate of chemical reaction & factors affecting rate (concentration, temperature, pressure, catalyst)", "Elementary & complex reactions, order & molecularity, rate law, rate constant & its units", "Differential & integral forms of zero- and first-order reactions, characteristics and half-lives", "Temperature effect on rate, Arrhenius theory, activation energy calculation, collision theory of bimolecular gaseous reactions (no derivation)"]}, {"id": "che-9", "code": "Unit 9", "title": "Classification of Elements and Periodicity in Properties", "section": "Inorganic Chemistry", "highWeightage": false, "subtopics": ["Modern periodic law and present form of the periodic table; s, p, d, and f block elements", "Periodic trends: atomic & ionic radii, ionization enthalpy, electron gain enthalpy, valence, oxidation states, chemical reactivity"]}, {"id": "che-10", "code": "Unit 10", "title": "p-Block Elements (Groups 13 to 18)", "section": "Inorganic Chemistry", "highWeightage": false, "subtopics": ["Electronic configuration & general trends in physical and chemical properties across periods and down groups", "Unique behaviour of the first element in each group"]}, {"id": "che-11", "code": "Unit 11", "title": "d- and f-Block Elements", "section": "Inorganic Chemistry", "highWeightage": true, "subtopics": ["Transition elements: electronic configuration, occurrence, 1st-row trends (physical properties, IE, oxidation states, radii, colour, catalysis, magnetism, complexes, interstitial compounds, alloys)", "Preparation, properties, and uses of K₂Cr₂O₇ and KMnO₄", "Lanthanoids: electronic configuration, oxidation states, and lanthanoid contraction", "Actinoids: electronic configuration and oxidation states"]}, {"id": "che-12", "code": "Unit 12", "title": "Co-ordination Compounds", "section": "Inorganic Chemistry", "highWeightage": true, "subtopics": ["Introduction, Werner's theory, ligands, coordination number, denticity, chelation", "IUPAC nomenclature of mononuclear coordination compounds and isomerism", "Bonding: Valence Bond approach & basic Crystal Field Theory, colour and magnetic properties", "Importance of coordination compounds (qualitative analysis, extraction of metals, biological systems)"]}, {"id": "che-13", "code": "Unit 13", "title": "Purification and Characterisation of Organic Compounds", "section": "Organic & Practical Chemistry", "highWeightage": false, "subtopics": ["Purification: crystallization, sublimation, distillation, differential extraction, chromatography (principles & applications)", "Qualitative analysis: detection of nitrogen, sulphur, phosphorus, and halogens", "Quantitative analysis (basic principles): estimation of C, H, N, halogens, S, P; empirical/molecular formula calculations & numericals"]}, {"id": "che-14", "code": "Unit 14", "title": "Some Basic Principles of Organic Chemistry", "section": "Organic & Practical Chemistry", "highWeightage": true, "subtopics": ["Tetravalency of carbon, hybridization (s & p), classification by functional groups (halogens, O, N, S), homologous series", "Isomerism (structural & stereoisomerism) and nomenclature (trivial & IUPAC)", "Homolytic & heterolytic fission; free radicals, carbocations & carbanions (stability of carbocations & free radicals), electrophiles & nucleophiles", "Electronic displacement: inductive effect, electromeric effect, resonance, and hyperconjugation", "Common types of organic reactions: substitution, addition, elimination, and rearrangement"]}, {"id": "che-15", "code": "Unit 15", "title": "Hydrocarbons", "section": "Organic & Practical Chemistry", "highWeightage": true, "subtopics": ["Classification, isomerism, IUPAC nomenclature, general methods of preparation, properties & reactions", "Alkanes: conformations (Sawhorse & Newman projections of ethane), mechanism of halogenation", "Alkenes: geometrical isomerism, electrophilic addition (H₂, X₂, H₂O, HX — Markovnikov's & peroxide effect), ozonolysis, polymerization", "Alkynes: acidic character, addition of H₂, X₂, H₂O, HX, polymerization", "Aromatic hydrocarbons: nomenclature, benzene structure & aromaticity, electrophilic substitution (halogenation, nitration, Friedel-Crafts alkylation & acylation), directive influence"]}, {"id": "che-16", "code": "Unit 16", "title": "Organic Compounds Containing Halogens", "section": "Organic & Practical Chemistry", "highWeightage": false, "subtopics": ["General methods of preparation, properties, reactions, nature of C–X bond, mechanisms of substitution reactions", "Uses and environmental effects of chloroform, iodoform, freons, and DDT"]}, {"id": "che-17", "code": "Unit 17", "title": "Organic Compounds Containing Oxygen", "section": "Organic & Practical Chemistry", "highWeightage": true, "subtopics": ["Alcohols: identification of primary, secondary, and tertiary alcohols; mechanism of dehydration", "Phenols: acidic nature, electrophilic substitution (halogenation, nitration, sulphonation), Reimer-Tiemann reaction", "Ethers: structure", "Aldehydes & ketones: carbonyl group, nucleophilic addition to >C=O, relative reactivity, HCN / NH₃ & derivatives / Grignard addition, oxidation, Wolff-Kishner & Clemmensen reductions, acidity of α-hydrogen, aldol condensation, Cannizzaro & haloform reactions, distinguishing tests", "Carboxylic acids: acidic strength and factors affecting it"]}, {"id": "che-18", "code": "Unit 18", "title": "Organic Compounds Containing Nitrogen", "section": "Organic & Practical Chemistry", "highWeightage": false, "subtopics": ["Amines: nomenclature, classification, structure, basic character, identification of 1°, 2°, and 3° amines & their basicity", "Diazonium salts: importance in synthetic organic chemistry"]}, {"id": "che-19", "code": "Unit 19", "title": "Biomolecules", "section": "Organic & Practical Chemistry", "highWeightage": false, "subtopics": ["Carbohydrates: classification, aldoses & ketoses, glucose & fructose, constituent monosaccharides of sucrose, lactose & maltose", "Proteins: α-amino acids, peptide bond, polypeptides, 1°/2°/3°/4° structures (qualitative), denaturation, enzymes", "Vitamins: classification and functions", "Nucleic acids: chemical constitution & biological functions of DNA and RNA", "Hormones (general introduction)"]}, {"id": "che-20", "code": "Unit 20", "title": "Principles Related to Practical Chemistry", "section": "Organic & Practical Chemistry", "highWeightage": false, "subtopics": ["Detection of extra elements (N, S, halogens) & functional groups (alcoholic/phenolic –OH, carbonyl aldehyde/ketone, carboxyl, amino)", "Preparation chemistry — Inorganic (Mohr's salt, potash alum) & Organic (acetanilide, p-nitroacetanilide, aniline yellow, iodoform)", "Titrimetric exercises: acids, bases & indicators; oxalic acid vs KMnO₄; Mohr's salt vs KMnO₄", "Qualitative salt analysis — Cations: Pb²⁺, Cu²⁺, Al³⁺, Fe³⁺, Zn²⁺, Ni²⁺, Ca²⁺, Ba²⁺, Mg²⁺, NH₄⁺", "Qualitative salt analysis — Anions: CO₃²⁻, S²⁻, SO₄²⁻, NO₃⁻, NO₂⁻, Cl⁻, Br⁻, I⁻ (insoluble salts excluded)", "Exp 1: Enthalpy of solution of CuSO₄", "Exp 2: Enthalpy of neutralization of strong acid and strong base", "Exp 3: Preparation of lyophilic and lyophobic sols", "Exp 4: Kinetic study of the reaction of iodide ions with hydrogen peroxide at room temperature"]}]}, {"id": "biology", "name": "Biology", "icon": "🧬", "units": [{"id": "bio-1", "code": "Unit 1", "title": "Diversity in Living World", "section": "Class 11 Biology", "highWeightage": false, "subtopics": ["What is living?, biodiversity, need for classification, taxonomy & systematics, species concept, taxonomical hierarchy, binomial nomenclature", "Five kingdom classification: Monera, Protista, Fungi (major groups); lichens, viruses, and viroids", "Plant groups: Algae, Bryophytes, Pteridophytes, Gymnosperms (3–5 salient features & ≥2 examples each)", "Animal classification: non-chordates up to phyla level & chordates up to classes level (3–5 salient features & ≥2 examples)"]}, {"id": "bio-2", "code": "Unit 2", "title": "Structural Organisation in Animals and Plants", "section": "Class 11 Biology", "highWeightage": false, "subtopics": ["Morphology, modifications, tissues, anatomy & functions of root, stem, leaf, inflorescence (cymose & racemose), flower, fruit, and seed (with practicals)", "Plant families: Malvaceae, Cruciferae, Leguminosae, Compositae, Gramineae", "Animal tissues; morphology, anatomy & functions of digestive, circulatory, respiratory, nervous, and reproductive systems of Frog (brief account; printed as \"an insect (Frog)\" in official PDF)"]}, {"id": "bio-3", "code": "Unit 3", "title": "Cell Structure and Function", "section": "Class 11 Biology", "highWeightage": true, "subtopics": ["Cell theory, prokaryotic vs eukaryotic cell, plant vs animal cell, cell envelope, cell membrane, cell wall", "Organelles: endomembrane system (ER, Golgi bodies, lysosomes, vacuoles), mitochondria, ribosomes, plastids, microbodies, cytoskeleton, cilia, flagella, centrioles, nucleus (membrane, chromatin, nucleolus)", "Biomolecules: structure & function of proteins, carbohydrates, lipids, nucleic acids; enzymes (types, properties, action, classification & nomenclature)", "Cell division: cell cycle, mitosis, meiosis, and their significance"]}, {"id": "bio-4", "code": "Unit 4", "title": "Plant Physiology", "section": "Class 11 Biology", "highWeightage": true, "subtopics": ["Photosynthesis: site, pigments (elementary), photochemical & biosynthetic phases, cyclic & non-cyclic photophosphorylation, chemiosmotic hypothesis, photorespiration, C3 & C4 pathways, factors affecting photosynthesis", "Respiration: gas exchange, glycolysis, fermentation (anaerobic), TCA cycle & ETS (aerobic), ATP tally, amphibolic pathways, respiratory quotient", "Plant growth & development: seed germination, growth phases & rate, growth conditions, differentiation/dedifferentiation/redifferentiation, developmental sequence, PGRs (auxin, gibberellin, cytokinin, ethylene, ABA)"]}, {"id": "bio-5", "code": "Unit 5", "title": "Human Physiology", "section": "Class 11 Biology", "highWeightage": true, "subtopics": ["Breathing & Respiration: animal organs (recall), human system, mechanism/regulation, gas exchange & transport, respiratory volumes; disorders (asthma, emphysema, occupational disorders)", "Body Fluids & Circulation: blood composition, blood groups, coagulation, lymph; human heart & vessels, cardiac cycle, cardiac output, ECG, double circulation, regulation; disorders (hypertension, CAD, angina pectoris, heart failure)", "Excretory Products & Elimination: ammonotelism, ureotelism, uricotelism; human excretory system, urine formation, osmoregulation, regulation (RAAS, ANF, ADH, diabetes insipidus), other organs; disorders (uraemia, renal failure, calculi, nephritis), dialysis & artificial kidney", "Locomotion & Movement: ciliary, flagellar & muscular movement; skeletal muscle, contractile proteins & contraction; skeletal system (with practicals), joints; disorders (myasthenia gravis, tetany, muscular dystrophy, arthritis, osteoporosis, gout)", "Neural Control & Coordination: neuron & nerves, human nervous system (CNS, PNS, visceral), generation & conduction of nerve impulse", "Chemical Coordination & Regulation: endocrine glands (hypothalamus, pituitary, pineal, thyroid, parathyroid, adrenal, pancreas, gonads), hormone action mechanism (elementary), messengers/regulators; disorders (dwarfism, acromegaly, cretinism, goitre, exophthalmic goitre, diabetes, Addison's disease)"]}, {"id": "bio-6", "code": "Unit 6", "title": "Reproduction", "section": "Class 12 Biology", "highWeightage": true, "subtopics": ["Sexual Reproduction in Flowering Plants: flower structure, gametophyte development, pollination (types, agencies, examples), outbreeding devices, pollen-pistil interaction, double fertilization, post-fertilization (endosperm, embryo, seed, fruit), apomixis, parthenocarpy, polyembryony, significance", "Human Reproduction: male & female systems, microscopic anatomy of testis & ovary, spermatogenesis & oogenesis, menstrual cycle, fertilization, embryo up to blastocyst, implantation, pregnancy & placenta, parturition, lactation (elementary idea for last three)", "Reproductive Health: need, STD prevention, birth control & contraception, MTP, amniocentesis, infertility & ARTs (IVF, ZIFT, GIFT — elementary awareness)"]}, {"id": "bio-7", "code": "Unit 7", "title": "Genetics and Evolution", "section": "Class 12 Biology", "highWeightage": true, "subtopics": ["Heredity & Variation: Mendelian inheritance, deviations (incomplete dominance, co-dominance, multiple alleles/blood groups, pleiotropy), polygenic inheritance, chromosome theory, chromosomes & genes, sex determination (humans, birds, honey bee), linkage & crossing over, sex-linked (haemophilia, colour blindness), Mendelian (thalassemia), chromosomal disorders (Down's, Turner's, Klinefelter's)", "Molecular Basis of Inheritance: search for genetic material, DNA/RNA structure, packaging, replication, central dogma, transcription, genetic code, translation, Lac operon, genome & Human Genome Project, DNA fingerprinting, protein biosynthesis", "Evolution: origin of life, evidences (paleontology, comparative anatomy, embryology, molecular), Darwin, Modern Synthetic theory, variation (mutation, recombination), natural selection & types, gene flow & genetic drift, Hardy-Weinberg principle, adaptive radiation, human evolution"]}, {"id": "bio-8", "code": "Unit 8", "title": "Biology and Human Welfare", "section": "Class 12 Biology", "highWeightage": false, "subtopics": ["Health & Disease: pathogens/parasites (malaria, filariasis, ascariasis, typhoid, pneumonia, common cold, amoebiasis, ringworm, dengue, chikungunya); basic immunology & vaccines; cancer, HIV/AIDS; adolescence, drug, alcohol & tobacco abuse", "Microbes in Human Welfare: household food processing, industrial production, sewage treatment, energy generation, biocontrol agents, and biofertilizers"]}, {"id": "bio-9", "code": "Unit 9", "title": "Biotechnology and Its Applications", "section": "Class 12 Biology", "highWeightage": true, "subtopics": ["Principles & process of biotechnology: genetic engineering (recombinant DNA technology)", "Applications in health & agriculture: human insulin & vaccine production, gene therapy, GMOs (Bt crops), transgenic animals, biosafety issues (biopiracy & patents)"]}, {"id": "bio-10", "code": "Unit 10", "title": "Ecology and Environment", "section": "Class 12 Biology", "highWeightage": true, "subtopics": ["Organisms & Environment: population interactions (mutualism, competition, predation, parasitism); population attributes (growth, birth & death rates, age distribution)", "Ecosystem: patterns, components, productivity & decomposition, energy flow, pyramids (number, biomass, energy)", "Biodiversity & Conservation: concept, patterns, importance, loss, conservation (hotspots, endangered organisms, extinction, Red Data Book, biosphere reserves, national parks & sanctuaries, sacred groves)"]}]}]}</script>
+<script id="embedded-state" type="application/json">null</script>
+
+<script>
+(() => {
+  const STORAGE_KEY = "neet2027_interactive_checklist_v1";
+  const THEME_KEY = "neet2027_checklist_theme_v1";
+  const CHECK_SVG = `<svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg>`;
+
+  const defaultSyllabus = JSON.parse(document.getElementById("default-syllabus").textContent);
+
+  function buildInitialState() {
+    const unitsState = {};
+    for (const subj of defaultSyllabus.subjects) {
+      for (const u of subj.units) {
+        unitsState[u.id] = {
+          done: false,
+          r1: false,
+          r2: false,
+          date: "",
+          notes: "",
+          collapsed: false,
+          subs: u.subtopics.map(() => false)
+        };
+      }
+    }
+    return {
+      schemaVersion: 1,
+      savedAt: 0,
+      candidateNote: defaultSyllabus.candidateNote || "",
+      syllabus: JSON.parse(JSON.stringify(defaultSyllabus)),
+      progress: unitsState
+    };
+  }
+
+  function ensureUnitProgress(st, unit) {
+    if (!st.progress[unit.id]) {
+      st.progress[unit.id] = {
+        done: false,
+        r1: false,
+        r2: false,
+        date: "",
+        notes: "",
+        collapsed: false,
+        subs: unit.subtopics.map(() => false)
+      };
+    }
+    const p = st.progress[unit.id];
+    if (!Array.isArray(p.subs)) p.subs = [];
+    while (p.subs.length < unit.subtopics.length) p.subs.push(false);
+    if (p.subs.length > unit.subtopics.length) p.subs = p.subs.slice(0, unit.subtopics.length);
+    return p;
+  }
+
+  function loadState() {
+    let embedded = null;
+    try {
+      const rawEmb = document.getElementById("embedded-state").textContent.trim();
+      if (rawEmb && rawEmb !== "null") embedded = JSON.parse(rawEmb);
+    } catch (_) {}
+
+    let local = null;
+    try {
+      const rawLoc = localStorage.getItem(STORAGE_KEY);
+      if (rawLoc) local = JSON.parse(rawLoc);
+    } catch (_) {}
+
+    let chosen = null;
+    if (embedded && local) {
+      chosen = (embedded.savedAt || 0) >= (local.savedAt || 0) ? embedded : local;
+    } else {
+      chosen = embedded || local || buildInitialState();
+    }
+
+    if (!chosen.syllabus || !Array.isArray(chosen.syllabus.subjects)) {
+      chosen = buildInitialState();
+    }
+    if (!chosen.progress) chosen.progress = {};
+    for (const s of chosen.syllabus.subjects) {
+      for (const u of s.units) ensureUnitProgress(chosen, u);
+    }
+    return chosen;
+  }
+
+  let state = loadState();
+  let filterSubject = "all";
+  let filterStatus = "all";
+  let searchQuery = "";
+  let editMode = false;
+  let allCollapsed = false;
+  let confirmCallback = null;
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function saveState(quiet = false) {
+    state.savedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const d = new Date(state.savedAt);
+      const t = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("saveText").textContent = quiet ? "Saved " + t : "Saved " + t;
+    } catch (_) {
+      document.getElementById("saveText").textContent = "Use Download HTML";
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function todayISO() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+
+  function openConfirm(title, message, onConfirm) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalMessage").textContent = message;
+    confirmCallback = onConfirm;
+    document.getElementById("confirmModal").classList.add("show");
+  }
+
+  function closeConfirm() {
+    document.getElementById("confirmModal").classList.remove("show");
+    confirmCallback = null;
+  }
+
+  function computeStats() {
+    let totalUnits = 0, doneUnits = 0, r1Units = 0, r2Units = 0;
+    let hwTotal = 0, hwDone = 0;
+    let totalSubs = 0, doneSubs = 0;
+    const perSubject = [];
+
+    for (const s of state.syllabus.subjects) {
+      let su = 0, sd = 0, ss = 0, ssd = 0, shw = 0, shwd = 0;
+      for (const u of s.units) {
+        const p = ensureUnitProgress(state, u);
+        su++; totalUnits++;
+        if (p.done) { sd++; doneUnits++; }
+        if (p.r1) r1Units++;
+        if (p.r2) r2Units++;
+        if (u.highWeightage) {
+          shw++; hwTotal++;
+          if (p.done) { shwd++; hwDone++; }
+        }
+        ss += u.subtopics.length;
+        totalSubs += u.subtopics.length;
+        const checkedSubs = p.subs.filter(Boolean).length;
+        ssd += checkedSubs;
+        doneSubs += checkedSubs;
+      }
+      perSubject.push({ id: s.id, name: s.name, icon: s.icon, units: su, done: sd, subs: ss, subsDone: ssd, hw: shw, hwDone: shwd });
+    }
+    return { totalUnits, doneUnits, r1Units, r2Units, hwTotal, hwDone, totalSubs, doneSubs, perSubject };
+  }
+
+  function renderStats() {
+    const st = computeStats();
+    const pct = st.totalUnits ? Math.round((st.doneUnits / st.totalUnits) * 100) : 0;
+    const subPct = st.totalSubs ? Math.round((st.doneSubs / st.totalSubs) * 100) : 0;
+    const hwPct = st.hwTotal ? Math.round((st.hwDone / st.hwTotal) * 100) : 0;
+
+    const cards = [
+      {
+        filterType: "subject", filterVal: "all",
+        label: "Overall Units", icon: "📊",
+        val: `${st.doneUnits} / ${st.totalUnits}`,
+        sub: `${pct}% · ${st.doneSubs}/${st.totalSubs} sub-topics (${subPct}%)`,
+        pct, barClass: "ok",
+        active: filterSubject === "all" && filterStatus === "all"
+      },
+      {
+        filterType: "status", filterVal: "hw",
+        label: "High Weightage", icon: "★",
+        val: `${st.hwDone} / ${st.hwTotal}`,
+        sub: `${hwPct}% completed`,
+        pct: hwPct, barClass: "hw",
+        extraClass: "hw-card",
+        active: filterStatus === "hw"
+      },
+      ...st.perSubject.map(ps => {
+        const p = ps.units ? Math.round((ps.done / ps.units) * 100) : 0;
+        return {
+          filterType: "subject", filterVal: ps.id,
+          label: ps.name, icon: ps.icon,
+          val: `${ps.done} / ${ps.units}`,
+          sub: `${p}% · ${ps.hwDone}/${ps.hw} high-wt · ${ps.subsDone}/${ps.subs} topics`,
+          pct: p, barClass: "",
+          active: filterSubject === ps.id && filterStatus === "all"
+        };
+      }),
+      {
+        filterType: "status", filterVal: "unrevised",
+        label: "Revisions Done", icon: "🔁",
+        val: `${st.r1Units} / ${st.totalUnits}`,
+        sub: `R1: ${st.r1Units} · R2: ${st.r2Units}`,
+        pct: st.totalUnits ? Math.round((st.r1Units / st.totalUnits) * 100) : 0,
+        barClass: "",
+        active: filterStatus === "unrevised"
+      }
+    ];
+
+    const grid = document.getElementById("statsGrid");
+    grid.innerHTML = cards.map(c => `
+      <div class="stat-card ${c.extraClass || ''} ${c.active ? 'active-filter' : ''}" data-ft="${c.filterType}" data-fv="${c.filterVal}" role="button" tabindex="0">
+        <div class="stat-label"><span>${escapeHtml(c.label)}</span><span>${c.icon}</span></div>
+        <div class="stat-value">${c.val}</div>
+        <div class="progress-track"><div class="progress-fill ${c.barClass}" style="width:${c.pct}%"></div></div>
+        <div class="stat-sub" style="margin-top:6px">${escapeHtml(c.sub)}</div>
+      </div>
+    `).join("");
+
+    grid.querySelectorAll(".stat-card").forEach(el => {
+      const act = () => {
+        const ft = el.dataset.ft;
+        const fv = el.dataset.fv;
+        if (ft === "subject") {
+          filterSubject = fv;
+          if (fv === "all") filterStatus = "all";
+        } else {
+          filterStatus = (filterStatus === fv) ? "all" : fv;
+        }
+        syncFilterPills();
+        renderSyllabus();
+        renderStats();
+      };
+      el.addEventListener("click", act);
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+    });
+  }
+
+  function syncFilterPills() {
+    document.querySelectorAll("#subjectPills .pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.subject === filterSubject);
+    });
+    document.querySelectorAll("#statusPills .pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.status === filterStatus);
+    });
+  }
+
+  function unitMatches(unit, prog, subjectName) {
+    if (filterStatus === "hw" && !unit.highWeightage) return false;
+    if (filterStatus === "pending" && prog.done) return false;
+    if (filterStatus === "done" && !prog.done) return false;
+    if (filterStatus === "unrevised" && (prog.r1 && prog.r2)) return false;
+
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    const hay = [
+      subjectName, unit.code, unit.title, unit.section || "",
+      prog.notes || "",
+      ...unit.subtopics
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  }
+
+  function renderSyllabus() {
+    const root = document.getElementById("syllabusRoot");
+    root.innerHTML = "";
+    let visibleUnitsTotal = 0;
+
+    for (const subj of state.syllabus.subjects) {
+      if (filterSubject !== "all" && subj.id !== filterSubject) continue;
+
+      const filteredUnits = subj.units.filter(u => unitMatches(u, ensureUnitProgress(state, u), subj.name));
+      if (filteredUnits.length === 0 && !editMode) continue;
+
+      const secEl = document.createElement("section");
+      secEl.className = "subject-section";
+      const sDone = subj.units.filter(u => ensureUnitProgress(state, u).done).length;
+
+      const sHeader = document.createElement("div");
+      sHeader.className = "subject-header";
+      sHeader.innerHTML = `
+        <div class="subject-title"><span>${escapeHtml(subj.icon)}</span><span>${escapeHtml(subj.name)}</span></div>
+        <div class="subject-meta">${sDone} / ${subj.units.length} units completed</div>
+      `;
+      secEl.appendChild(sHeader);
+
+      for (const unit of filteredUnits) {
+        visibleUnitsTotal++;
+        const prog = ensureUnitProgress(state, unit);
+        const subDoneCount = prog.subs.filter(Boolean).length;
+        const subTotalCount = unit.subtopics.length;
+        const subPct = subTotalCount ? Math.round((subDoneCount / subTotalCount) * 100) : (prog.done ? 100 : 0);
+
+        const card = document.createElement("article");
+        card.className = "unit-card"
+          + (unit.highWeightage ? " high-weightage" : "")
+          + (prog.done ? " completed" : "")
+          + (prog.collapsed ? " collapsed" : "");
+        card.dataset.unitId = unit.id;
+
+        // Header
+        const uHead = document.createElement("div");
+        uHead.className = "unit-header";
+
+        // Main Checkbox
+        const mainChkLabel = document.createElement("label");
+        mainChkLabel.className = "chk-wrap unit-main";
+        mainChkLabel.title = "Mark entire unit completed / pending";
+        const mainInput = document.createElement("input");
+        mainInput.type = "checkbox";
+        mainInput.checked = !!prog.done;
+        mainInput.addEventListener("change", () => {
+          prog.done = mainInput.checked;
+          prog.subs = unit.subtopics.map(() => prog.done);
+          if (prog.done && !prog.date) prog.date = todayISO();
+          saveState();
+          renderStats();
+          renderSyllabus();
+        });
+        const mainBox = document.createElement("span");
+        mainBox.className = "chk-box";
+        mainBox.innerHTML = CHECK_SVG;
+        mainChkLabel.append(mainInput, mainBox);
+        uHead.appendChild(mainChkLabel);
+
+        // Info block
+        const info = document.createElement("div");
+        info.className = "unit-main-info";
+
+        const kicker = document.createElement("div");
+        kicker.className = "unit-kicker";
+
+        if (editMode) {
+          const codeIn = document.createElement("input");
+          codeIn.type = "text";
+          codeIn.className = "inline-edit unit-code-input";
+          codeIn.value = unit.code;
+          codeIn.placeholder = "Unit #";
+          codeIn.addEventListener("input", () => { unit.code = codeIn.value; saveState(true); });
+          kicker.appendChild(codeIn);
+
+          const secIn = document.createElement("input");
+          secIn.type = "text";
+          secIn.className = "inline-edit unit-sec-input";
+          secIn.value = unit.section || "";
+          secIn.placeholder = "Branch / section";
+          secIn.addEventListener("input", () => { unit.section = secIn.value; saveState(true); });
+          kicker.appendChild(secIn);
+        } else {
+          const codeSpan = document.createElement("span");
+          codeSpan.className = "unit-code";
+          codeSpan.textContent = unit.code;
+          kicker.appendChild(codeSpan);
+          if (unit.section) {
+            const secSpan = document.createElement("span");
+            secSpan.className = "unit-section-tag";
+            secSpan.textContent = unit.section;
+            kicker.appendChild(secSpan);
+          }
+        }
+
+        if (unit.highWeightage) {
+          const hwSpan = document.createElement("span");
+          hwSpan.className = "hw-badge static-only";
+          hwSpan.textContent = "★ High Weightage";
+          kicker.appendChild(hwSpan);
+        }
+
+        const hwBtn = document.createElement("button");
+        hwBtn.type = "button";
+        hwBtn.className = "hw-toggle-btn" + (unit.highWeightage ? " is-hw" : "");
+        hwBtn.textContent = unit.highWeightage ? "★ High Weightage" : "☆ Mark High Wt";
+        hwBtn.addEventListener("click", () => {
+          unit.highWeightage = !unit.highWeightage;
+          saveState();
+          renderStats();
+          renderSyllabus();
+        });
+        kicker.appendChild(hwBtn);
+
+        info.appendChild(kicker);
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "unit-title-row";
+        if (editMode) {
+          const titleIn = document.createElement("input");
+          titleIn.type = "text";
+          titleIn.className = "inline-edit unit-title-input";
+          titleIn.value = unit.title;
+          titleIn.placeholder = "Unit title";
+          titleIn.addEventListener("input", () => { unit.title = titleIn.value; saveState(true); });
+          titleRow.appendChild(titleIn);
+        } else {
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "unit-title-text";
+          titleSpan.textContent = unit.title;
+          titleSpan.style.cursor = "pointer";
+          titleSpan.addEventListener("click", () => {
+            prog.collapsed = !prog.collapsed;
+            saveState(true);
+            card.classList.toggle("collapsed", prog.collapsed);
+            colBtn.textContent = prog.collapsed ? "▸ Show" : "▾ Hide";
+          });
+          titleRow.appendChild(titleSpan);
+        }
+        info.appendChild(titleRow);
+
+        const pMini = document.createElement("div");
+        pMini.className = "unit-progress-mini";
+        pMini.innerHTML = `
+          <div class="progress-track"><div class="progress-fill ${prog.done ? 'ok' : ''}" style="width:${subPct}%"></div></div>
+          <span>${subDoneCount}/${subTotalCount} sub-topics</span>
+        `;
+        info.appendChild(pMini);
+        uHead.appendChild(info);
+
+        // Right controls
+        const ctrls = document.createElement("div");
+        ctrls.className = "unit-controls";
+
+        const revGrp = document.createElement("div");
+        revGrp.className = "rev-group";
+        ["r1", "r2"].forEach((key, idx) => {
+          const rl = document.createElement("label");
+          rl.className = "rev-label";
+          rl.title = `Revision ${idx + 1} done`;
+          const cw = document.createElement("span");
+          cw.className = "chk-wrap rev-chk";
+          const ri = document.createElement("input");
+          ri.type = "checkbox";
+          ri.checked = !!prog[key];
+          ri.addEventListener("change", () => {
+            prog[key] = ri.checked;
+            saveState();
+            renderStats();
+          });
+          const rb = document.createElement("span");
+          rb.className = "chk-box";
+          rb.innerHTML = CHECK_SVG;
+          cw.append(ri, rb);
+          const txt = document.createElement("span");
+          txt.textContent = `R${idx + 1}`;
+          rl.append(cw, txt);
+          revGrp.appendChild(rl);
+        });
+        ctrls.appendChild(revGrp);
+
+        const dateIn = document.createElement("input");
+        dateIn.type = "date";
+        dateIn.className = "date-input";
+        dateIn.title = "Completion date";
+        dateIn.value = prog.date || "";
+        dateIn.addEventListener("change", () => {
+          prog.date = dateIn.value;
+          saveState();
+        });
+        ctrls.appendChild(dateIn);
+
+        const colBtn = document.createElement("button");
+        colBtn.type = "button";
+        colBtn.className = "collapse-btn";
+        colBtn.textContent = prog.collapsed ? "▸ Show" : "▾ Hide";
+        colBtn.addEventListener("click", () => {
+          prog.collapsed = !prog.collapsed;
+          saveState(true);
+          card.classList.toggle("collapsed", prog.collapsed);
+          colBtn.textContent = prog.collapsed ? "▸ Show" : "▾ Hide";
+        });
+        ctrls.appendChild(colBtn);
+
+        const delUnitBtn = document.createElement("button");
+        delUnitBtn.type = "button";
+        delUnitBtn.className = "del-btn";
+        delUnitBtn.textContent = "Delete Unit";
+        delUnitBtn.addEventListener("click", () => {
+          openConfirm(
+            "Delete Unit?",
+            `Remove "${unit.code}: ${unit.title}" and its progress from your checklist?`,
+            () => {
+              subj.units = subj.units.filter(x => x.id !== unit.id);
+              delete state.progress[unit.id];
+              saveState();
+              renderStats();
+              renderSyllabus();
+              showToast("Unit deleted");
+            }
+          );
+        });
+        ctrls.appendChild(delUnitBtn);
+
+        uHead.appendChild(ctrls);
+        card.appendChild(uHead);
+
+        // Body (sub-topics + notes)
+        const body = document.createElement("div");
+        body.className = "unit-body";
+
+        const ul = document.createElement("ul");
+        ul.className = "subtopic-list";
+
+        unit.subtopics.forEach((stText, idx) => {
+          const li = document.createElement("li");
+          li.className = "subtopic-item" + (prog.subs[idx] ? " done" : "");
+
+          const chkLbl = document.createElement("label");
+          chkLbl.className = "chk-wrap sub-chk";
+          const si = document.createElement("input");
+          si.type = "checkbox";
+          si.checked = !!prog.subs[idx];
+          const sb = document.createElement("span");
+          sb.className = "chk-box";
+          sb.innerHTML = CHECK_SVG;
+          chkLbl.append(si, sb);
+
+          const toggleSub = (checked) => {
+            prog.subs[idx] = checked;
+            const allDone = unit.subtopics.length > 0 && prog.subs.every(Boolean);
+            prog.done = allDone;
+            if (allDone && !prog.date) prog.date = todayISO();
+            saveState();
+            renderStats();
+            renderSyllabus();
+          };
+          si.addEventListener("change", () => toggleSub(si.checked));
+          li.appendChild(chkLbl);
+
+          if (editMode) {
+            const ta = document.createElement("textarea");
+            ta.className = "inline-edit subtopic-edit-input";
+            ta.rows = Math.max(1, Math.ceil(stText.length / 82));
+            ta.value = stText;
+            ta.addEventListener("input", () => {
+              unit.subtopics[idx] = ta.value;
+              saveState(true);
+            });
+            li.appendChild(ta);
+
+            const ds = document.createElement("button");
+            ds.type = "button";
+            ds.className = "del-btn";
+            ds.title = "Delete sub-topic";
+            ds.textContent = "×";
+            ds.addEventListener("click", () => {
+              unit.subtopics.splice(idx, 1);
+              prog.subs.splice(idx, 1);
+              prog.done = unit.subtopics.length > 0 && prog.subs.every(Boolean);
+              saveState();
+              renderStats();
+              renderSyllabus();
+            });
+            li.appendChild(ds);
+          } else {
+            const span = document.createElement("span");
+            span.className = "subtopic-text";
+            span.textContent = stText;
+            span.addEventListener("click", () => toggleSub(!prog.subs[idx]));
+            li.appendChild(span);
+          }
+
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+
+        const addSubBtn = document.createElement("button");
+        addSubBtn.type = "button";
+        addSubBtn.className = "add-sub-btn";
+        addSubBtn.textContent = "+ Add Sub-topic";
+        addSubBtn.addEventListener("click", () => {
+          unit.subtopics.push("New sub-topic (click to edit)");
+          prog.subs.push(false);
+          prog.done = false;
+          prog.collapsed = false;
+          saveState();
+          renderStats();
+          renderSyllabus();
+        });
+        body.appendChild(addSubBtn);
+
+        const notesRow = document.createElement("div");
+        notesRow.className = "unit-notes-row";
+        const nl = document.createElement("span");
+        nl.className = "unit-notes-label";
+        nl.textContent = "Notes";
+        const na = document.createElement("textarea");
+        na.className = "unit-notes";
+        na.rows = 1;
+        na.placeholder = "NCERT page refs, weak concepts, coaching DPP numbers, target date...";
+        na.value = prog.notes || "";
+        const autoResize = () => {
+          na.style.height = "auto";
+          na.style.height = Math.max(32, na.scrollHeight) + "px";
+        };
+        na.addEventListener("input", () => {
+          prog.notes = na.value;
+          autoResize();
+          saveState(true);
+        });
+        notesRow.append(nl, na);
+        body.appendChild(notesRow);
+        card.appendChild(body);
+        secEl.appendChild(card);
+
+        requestAnimationFrame(autoResize);
+      }
+
+      const addUnitBtn = document.createElement("button");
+      addUnitBtn.type = "button";
+      addUnitBtn.className = "add-unit-btn";
+      addUnitBtn.textContent = `+ Add New Unit to ${subj.name}`;
+      addUnitBtn.addEventListener("click", () => {
+        const nextNum = subj.units.length + 1;
+        const newId = `${subj.id.slice(0,3)}-${Date.now()}`;
+        const newUnit = {
+          id: newId,
+          code: `Unit ${nextNum}`,
+          title: "New Custom Chapter / Unit",
+          section: "Custom",
+          highWeightage: false,
+          subtopics: ["New sub-topic"]
+        };
+        subj.units.push(newUnit);
+        ensureUnitProgress(state, newUnit);
+        saveState();
+        renderStats();
+        renderSyllabus();
+        showToast(`Added Unit ${nextNum} to ${subj.name}`);
+      });
+      secEl.appendChild(addUnitBtn);
+
+      root.appendChild(secEl);
+    }
+
+    if (visibleUnitsTotal === 0) {
+      root.innerHTML = `<div class="empty-state">No chapters match your current search or filter.<br><br><button type="button" id="clearFiltersBtn">Clear Filters</button></div>`;
+      const cbtn = document.getElementById("clearFiltersBtn");
+      if (cbtn) cbtn.addEventListener("click", () => {
+        filterSubject = "all";
+        filterStatus = "all";
+        searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        syncFilterPills();
+        renderStats();
+        renderSyllabus();
+      });
+    }
+  }
+
+  function downloadBlob(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 200);
+  }
+
+  function downloadSavedHtml() {
+    saveState(true);
+    const safeStateJson = JSON.stringify(state).replace(/<\//g, "<\\/");
+    const docClone = document.documentElement.cloneNode(true);
+    const embNode = docClone.querySelector("#embedded-state");
+    if (embNode) embNode.textContent = safeStateJson;
+    // Clear dynamic DOM that gets regenerated on load to avoid duplication bloat
+    const outHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+    downloadBlob(outHtml, "neet_2027_syllabus_checklist_saved.html", "text/html;charset=utf-8");
+    showToast("Downloaded saved HTML copy!");
+  }
+
+  // Theme
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const btn = document.getElementById("themeBtn");
+    btn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  }
+
+  // Wire controls
+  document.getElementById("candidateNote").value = state.candidateNote || "";
+  document.getElementById("candidateNote").addEventListener("input", e => {
+    state.candidateNote = e.target.value;
+    saveState(true);
+  });
+
+  document.getElementById("editModeBtn").addEventListener("click", () => {
+    editMode = !editMode;
+    document.body.classList.toggle("edit-mode", editMode);
+    const btn = document.getElementById("editModeBtn");
+    btn.classList.toggle("edit-active", editMode);
+    btn.textContent = editMode ? "✓ Editing ON" : "✏️ Edit Syllabus";
+    renderSyllabus();
+  });
+
+  document.getElementById("doneEditingBtn").addEventListener("click", () => {
+    editMode = false;
+    document.body.classList.remove("edit-mode");
+    const btn = document.getElementById("editModeBtn");
+    btn.classList.remove("edit-active");
+    btn.textContent = "✏️ Edit Syllabus";
+    renderStats();
+    renderSyllabus();
+    showToast("Edits saved!");
+  });
+
+  document.getElementById("saveHtmlBtn").addEventListener("click", downloadSavedHtml);
+
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    saveState(true);
+    downloadBlob(JSON.stringify(state, null, 2), "neet_2027_progress_backup.json", "application/json");
+    showToast("Exported JSON backup!");
+  });
+
+  document.getElementById("importJsonBtn").addEventListener("click", () => {
+    document.getElementById("importFileInput").click();
+  });
+
+  document.getElementById("importFileInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed.syllabus || !parsed.progress) throw new Error("Invalid format");
+        state = parsed;
+        document.getElementById("candidateNote").value = state.candidateNote || "";
+        saveState();
+        renderStats();
+        renderSyllabus();
+        showToast("Progress imported!");
+      } catch (_) {
+        showToast("Could not read JSON file");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    openConfirm(
+      "Reset Checklist?",
+      "This clears all tick marks, revision checks, dates, notes, and custom edits, restoring the original 50-unit official syllabus.",
+      () => {
+        state = buildInitialState();
+        document.getElementById("candidateNote").value = state.candidateNote || "";
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        saveState();
+        renderStats();
+        renderSyllabus();
+        showToast("Reset to default syllabus");
+      }
+    );
+  });
+
+  document.getElementById("modalCancelBtn").addEventListener("click", closeConfirm);
+  document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+    if (confirmCallback) confirmCallback();
+    closeConfirm();
+  });
+  document.getElementById("confirmModal").addEventListener("click", e => {
+    if (e.target.id === "confirmModal") closeConfirm();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    searchQuery = e.target.value;
+    renderSyllabus();
+  });
+
+  document.querySelectorAll("#subjectPills .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterSubject = btn.dataset.subject;
+      syncFilterPills();
+      renderStats();
+      renderSyllabus();
+    });
+  });
+
+  document.querySelectorAll("#statusPills .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterStatus = btn.dataset.status;
+      syncFilterPills();
+      renderStats();
+      renderSyllabus();
+    });
+  });
+
+  document.getElementById("toggleAllCollapseBtn").addEventListener("click", () => {
+    allCollapsed = !allCollapsed;
+    for (const s of state.syllabus.subjects) {
+      for (const u of s.units) {
+        ensureUnitProgress(state, u).collapsed = allCollapsed;
+      }
+    }
+    document.getElementById("toggleAllCollapseBtn").textContent = allCollapsed ? "↕ Expand All" : "↕ Collapse All";
+    saveState(true);
+    renderSyllabus();
+  });
+
+  // Init theme
+  let savedTheme = "dark";
+  try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
+  applyTheme(savedTheme);
+
+  renderStats();
+  renderSyllabus();
+})();
+</script>
+</body>
+</html>
