@@ -4,6 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NEET (UG) 2027 Interactive Syllabus Checklist</title>
+<meta name="theme-color" content="#0c0c12" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="NEET Syllabus" />
+<link rel="icon" type="image/png" sizes="192x192" href="./syllabus-icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="./syllabus-icon-512.png" />
+<link rel="apple-touch-icon" sizes="192x192" href="./syllabus-icon-192.png" />
+<link rel="apple-touch-icon" sizes="512x512" href="./syllabus-icon-512.png" />
+<link rel="manifest" href="./syllabus-manifest.json" />
 <style>
   :root {
     --bg: #0c0c12;
@@ -157,6 +167,14 @@
     padding-top: 14px;
     border-top: 1px solid var(--border);
   }
+
+  .btn { text-decoration: none; }
+  .btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+  .btn:active { transform: translateY(0); }
 
   button, .btn {
     font-family: inherit;
@@ -1001,6 +1019,7 @@
     </div>
 
     <div class="header-actions">
+      <a href="./index.html" class="btn" title="Return to MOCKS FOR GRACY">← Mocks Hub</a>
       <button id="editModeBtn" type="button" title="Edit unit titles, sub-topics, High Weightage tags, or add/delete items">✏️ Edit Syllabus</button>
       <button id="saveHtmlBtn" type="button" class="primary" title="Downloads a fresh .html file with all your current ticks, notes, and edits embedded inside">💾 Download Saved HTML</button>
       <button id="exportJsonBtn" type="button" title="Backup progress as a JSON file">📤 Export JSON</button>
