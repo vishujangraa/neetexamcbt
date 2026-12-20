@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NEET (UG) CBT MOCKS :-by vishu</title>
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f3fa" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c12" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0c0c12" id="themeColorMeta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NEET MOCKS" />
@@ -23,10 +22,10 @@
       --surface-alt: #f8f6fc;
       --surface-hover: #efeaf8;
       --border: rgba(91, 63, 168, 0.14);
-      --border-strong: rgba(91, 63, 168, 0.30);
+      --border-strong: rgba(91, 63, 168, 0.42);
       --text: #1c1829;
       --text-muted: #5a5370;
-      --text-subtle: #736b8a;
+      --text-subtle: #655d7d;
 
       --primary: #7c3aed;
       --primary-hover: #6d28d9;
@@ -51,7 +50,7 @@
       --warning-dark: #b45309;
       --warning-soft: #fffbeb;
       --warning-border: rgba(217, 119, 6, 0.35);
-      --warning-text: #b45309;
+      --warning-text: #92400e;
 
       --purple: #6d28d9;
       --purple-dark: #5b21b6;
@@ -87,10 +86,10 @@
       --surface-alt: #1c1c2b;
       --surface-hover: #232336;
       --border: rgba(196, 181, 253, 0.14);
-      --border-strong: rgba(196, 181, 253, 0.28);
+      --border-strong: rgba(196, 181, 253, 0.36);
       --text: #f3f1fa;
       --text-muted: #a49fc0;
-      --text-subtle: #8a84a6;
+      --text-subtle: #948eb3;
 
       --primary: #b794f6;
       --primary-hover: #d4bffc;
@@ -100,7 +99,7 @@
       --primary-text: #d4bffc;
 
       --success: #34d399;
-      --success-dark: #059669;
+      --success-dark: #047857;
       --success-soft: rgba(52, 211, 153, 0.14);
       --success-border: rgba(52, 211, 153, 0.36);
       --success-text: #6ee7b7;
@@ -173,6 +172,8 @@
     button:disabled { opacity: 0.48; cursor: not-allowed; }
     .hidden { display: none !important; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
+    .ico { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .ico-sm { width: 13px; height: 13px; }
 
     .container {
       width: 100%;
@@ -259,6 +260,8 @@
       background: transparent;
       color: var(--header-muted);
       padding: 7px 12px;
+      min-height: 36px;
+      line-height: 1.2;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
@@ -271,6 +274,10 @@
     }
     .nav-tab:active { transform: scale(0.97); }
     .nav-tab.active { background: var(--primary); color: var(--primary-ink); }
+    .nav-tab:focus-visible, .font-btn:focus-visible, .hdr-btn:focus-visible, .btn:focus-visible, .subj-tab:focus-visible, .syl-tab:focus-visible, .pal-btn:focus-visible, .opt-elim-btn:focus-visible, .mtag-btn:focus-visible, .ts-chip:focus-visible, .stepper-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
 
     .topbar-actions {
       display: flex;
@@ -302,10 +309,16 @@
       background: var(--header-surface);
       color: var(--header-text);
       padding: 7px 11px;
+      min-height: 34px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
+      line-height: 1.2;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
     }
     .hdr-btn:active { transform: scale(0.97); }
@@ -329,6 +342,7 @@
       border: 1px solid transparent;
       font-size: 13px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
       white-space: nowrap;
     }
@@ -349,7 +363,7 @@
     @media (hover: hover) and (pointer: fine) {
       .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
       .btn-success:hover:not(:disabled) { background: #065f46; }
-      .btn-warning:hover:not(:disabled) { background: var(--warning-dark); color: #fff; }
+      .btn-warning:hover:not(:disabled) { background: #b45309; color: #fff; }
       .btn-danger:hover:not(:disabled) { background: #991b1b; }
       .btn-danger-soft:hover:not(:disabled) { background: var(--danger-dark); color: #fff; }
       .btn-purple-soft:hover:not(:disabled) { background: var(--purple); color: #fff; }
@@ -367,6 +381,7 @@
       font-weight: 800;
       border: 1px solid transparent;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     .badge-primary { background: var(--primary-soft); color: var(--primary-text); border-color: var(--primary-border); }
     .badge-success { background: var(--success-soft); color: var(--success-text); border-color: var(--success-border); }
@@ -483,6 +498,7 @@
       text-align: center;
       font-weight: 800;
       padding: 5px 8px;
+      font-variant-numeric: tabular-nums;
     }
 
     .syl-tabs {
@@ -543,7 +559,7 @@
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 11px;
-      border: 1px dashed var(--border-strong);
+      border: 1px solid var(--border);
       background: var(--surface-alt);
     }
     .preset-pill {
@@ -567,7 +583,7 @@
       color: inherit;
     }
     .preset-pill .preset-del {
-      color: var(--danger-dark);
+      color: var(--danger-text);
       font-size: 14px;
       line-height: 1;
       padding: 0 2px;
@@ -683,7 +699,7 @@
     #exam-subtitle, #pal-subj-label-m, .exam-bar-sub-inner > div {
       color: var(--header-muted) !important;
     }
-    #exam-hdr-ans { color: var(--success) !important; }
+    #exam-hdr-ans { color: var(--success-text) !important; }
     #exam-hdr-rev { color: var(--purple-text) !important; }
     .subj-tab {
       border: 1px solid var(--border);
@@ -720,11 +736,6 @@
       background: var(--danger-dark);
       border-color: var(--danger);
       color: #fff;
-      animation: urgentPulse 1.2s infinite;
-    }
-    @keyframes urgentPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
     }
 
     .exam-layout {
@@ -820,7 +831,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .opt-elim-btn:hover { background: var(--danger-soft); color: var(--danger-dark); border-color: var(--danger-border); }
+    .opt-elim-btn:hover { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
     .opt-elim-btn.active { background: var(--danger-dark); color: #fff; border-color: var(--danger-dark); }
 
     .exam-footer {
@@ -860,6 +871,7 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
     .legend-dot {
       width: 11px;
@@ -1000,6 +1012,56 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-num-lg {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-panel {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .res-panel-warn {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+    }
+    .res-panel-primary {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+    .res-legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .res-legend-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .res-section-split {
+      margin-bottom: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .exam-bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .exam-footer-left {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .res-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
     .fatigue-track {
       height: 68px;
@@ -1221,16 +1283,28 @@
     }
 
     @media (max-width: 768px), (pointer: coarse) {
-      .nav-tab, .hdr-btn, .btn, .btn-sm, .subj-tab, .syl-tab, .mtag-btn, .ts-chip, .stepper-btn, .opt-elim-btn {
+      .nav-tab, .hdr-btn, .btn, .btn-sm, .subj-tab, .syl-tab, .mtag-btn, .ts-chip, .stepper-btn, .opt-elim-btn, #q-marked-pill {
         min-height: 44px;
       }
-      .stepper-btn, .opt-elim-btn {
+      .hdr-btn, .stepper-btn, .opt-elim-btn {
         min-width: 44px;
       }
       .font-btn {
         min-height: 44px;
-        min-width: 34px;
+        min-width: 44px;
         padding: 0 8px;
+      }
+      .opt-row {
+        min-height: 52px;
+        align-items: center;
+      }
+      .preset-pill button {
+        min-height: 44px;
+        padding: 0 6px;
+      }
+      .preset-pill .preset-del {
+        min-width: 44px;
+        min-height: 44px;
       }
       #pal-grid-m .pal-btn {
         min-height: 44px;
@@ -1241,51 +1315,104 @@
     }
 
     @media (max-width: 640px) {
+      .topbar {
+        position: relative;
+      }
       .container {
         padding: 12px calc(12px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
       }
       .topbar-inner {
-        padding: 7px 12px;
-        gap: 6px;
+        padding: 8px 12px;
+        gap: 8px;
       }
       .brand {
         gap: 6px;
       }
       .brand-logo {
-        width: 28px;
-        height: 28px;
-        border-radius: 7px;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
       }
       .brand-title {
-        font-size: 12.5px;
+        font-size: 13.5px;
       }
       .brand-sub {
         display: none;
       }
       .topbar-actions {
-        gap: 4px;
-        margin-left: auto;
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        margin-left: 0;
       }
       .font-toggle {
         padding: 2px;
-        gap: 1px;
+        gap: 2px;
       }
       .font-btn {
-        min-width: 26px;
-        padding: 0 5px;
-        font-size: 11px;
+        min-width: 44px;
+        padding: 0 6px;
+        font-size: 12px;
       }
       .hdr-btn {
-        padding: 0 7px;
-        font-size: 11px;
+        padding: 0 10px;
+        font-size: 12px;
       }
       .nav-tabs {
         padding: 3px;
         gap: 3px;
       }
       .nav-tab {
-        padding: 0 7px;
-        font-size: 11.5px;
+        padding: 0 9px;
+        font-size: 12px;
+      }
+      .exam-bar-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .exam-bar-controls .timer-pill {
+        order: 4;
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 44px;
+      }
+      .exam-bar-controls #btn-open-submit {
+        order: 5;
+        flex: 1 1 auto;
+      }
+      .exam-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .exam-footer-left {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .exam-footer-left #btn-mark-next {
+        grid-column: 1 / -1;
+      }
+      #btn-save-next {
+        width: 100%;
+      }
+      .res-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+      }
+      .res-actions > .btn {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+        padding: 8px 10px;
+      }
+      .res-actions > #btn-export-maker-result,
+      .res-actions > #btn-retake-missed,
+      .res-actions > #btn-res-home {
+        grid-column: 1 / -1;
       }
       .quick-load-card {
         flex-direction: column;
@@ -1341,7 +1468,7 @@
             <button type="button" data-font="lg" class="font-btn">L</button>
           </div>
           <button type="button" id="btn-open-backup" class="hdr-btn" title="Backup / Restore">Backup</button>
-          <button type="button" id="btn-toggle-dark" class="hdr-btn">Dark Mode</button>
+          <button type="button" id="btn-toggle-dark" class="hdr-btn" title="Switch Dark / Light theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Light</span></button>
         </div>
       </div>
     </header>
@@ -1667,15 +1794,15 @@
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="exam-bar-controls">
             <div class="font-toggle" title="Question Font Size">
               <button type="button" data-font="sm" class="font-btn">S</button>
               <button type="button" data-font="md" class="font-btn active">M</button>
               <button type="button" data-font="lg" class="font-btn">L</button>
             </div>
-            <button type="button" id="btn-exam-dark" class="hdr-btn">Dark</button>
+            <button type="button" id="btn-exam-dark" class="hdr-btn" title="Switch Dark / Light theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Light</span></button>
             <div id="exam-timer-pill" class="timer-pill mono">
-              <span>&#9201;</span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 2h6"></path><path d="M12 2v3"></path></svg>
               <span id="exam-timer-display">03:00:00</span>
             </div>
             <button type="button" id="btn-open-drawer" class="hdr-btn mobile-only">Palette</button>
@@ -1706,7 +1833,7 @@
               <span id="q-badge-chap" class="badge badge-warning">Chapter</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span id="q-stopwatch" class="badge badge-neutral mono">&#9201; 00:00</span>
+              <span id="q-stopwatch" class="badge badge-neutral mono"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 2h6"></path></svg><span class="sw-val">00:00</span></span>
               <button type="button" id="q-marked-pill" class="badge badge-purple hidden" title="Click to remove review mark">Marked for Review &times;</button>
               <span class="badge badge-success">+4 / -1</span>
             </div>
@@ -1724,7 +1851,7 @@
           </div>
 
           <div class="exam-footer">
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div class="exam-footer-left">
               <button type="button" id="btn-prev" class="btn btn-outline">&larr; Previous</button>
               <button type="button" id="btn-clear-resp" class="btn btn-danger-soft">Clear Response</button>
               <button type="button" id="btn-mark-next" class="btn btn-purple-soft">Mark for Review &amp; Next</button>
@@ -1762,7 +1889,7 @@
           <strong style="font-size:14px;">Question Palette</strong>
           <div id="pal-subj-label-m" style="font-size:11px; color:#cbd5e1;">Physics</div>
         </div>
-        <button type="button" id="btn-close-drawer" class="hdr-btn">&times;</button>
+        <button type="button" id="btn-close-drawer" class="hdr-btn" aria-label="Close palette"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <div class="legend-grid">
         <div class="legend-item"><span class="legend-dot dot-ans"></span><span>Ans: <strong id="leg-ans-m">0</strong></span></div>
@@ -1788,7 +1915,7 @@
             </div>
             <div id="res-meta" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="res-actions">
             <button type="button" id="btn-export-maker-result" class="btn btn-success btn-sm">Export Result for Maker (.json)</button>
             <button type="button" id="btn-retake-missed" class="btn btn-warning btn-sm">Retake Incorrect &amp; Skipped</button>
             <button type="button" id="btn-copy-audit" class="btn btn-primary btn-sm">Copy AI Audit Brief</button>
@@ -1802,8 +1929,8 @@
         <div class="card-pad">
           <!-- Optional Concept Opt-In for Demo / Retake Runs -->
           <div id="res-optin-wrap" class="hidden" style="margin-bottom:14px; padding:10px 14px; border-radius:10px; background:var(--purple-soft); border:1px solid var(--purple-border); display:flex; align-items:center; gap:10px;">
-            <input type="checkbox" id="chk-optin-concepts" style="width:16px; height:16px;" />
-            <label for="chk-optin-concepts" style="font-size:12px; font-weight:700; color:var(--purple-text); cursor:pointer;">Add concepts from this Demo/Retake run to permanent Anti-Repeat list</label>
+            <input type="checkbox" id="chk-optin-concepts" style="width:18px; height:18px; flex-shrink:0; accent-color:var(--primary);" />
+            <label for="chk-optin-concepts" style="font-size:12px; font-weight:700; color:var(--purple-text); cursor:pointer; min-height:28px; display:flex; align-items:center;">Add concepts from this Demo/Retake run to permanent Anti-Repeat list</label>
           </div>
 
           <!-- Hero Scorecard Metrics -->
@@ -1839,18 +1966,18 @@
 
           <!-- Time Analytics & Time-Trap Detector -->
           <div class="grid-2" style="margin-bottom:16px;">
-            <div style="padding:14px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border);">
+            <div class="res-panel">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <strong style="font-size:14px;">Total Time per Subject Split</strong>
                 <span id="res-logged-time" class="badge badge-neutral mono">00:00</span>
               </div>
               <div id="res-subj-bar" class="stacked-bar"></div>
-              <div id="res-subj-legend" style="display:flex; flex-direction:column; gap:6px; font-size:12px;"></div>
+              <div id="res-subj-legend" style="display:flex; flex-direction:column; font-size:12px;"></div>
             </div>
 
-            <div style="padding:14px; border-radius:14px; background:var(--warning-soft); border:1px solid var(--warning-border);">
+            <div class="res-panel res-panel-warn">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <strong style="font-size:14px; color:var(--warning-text);">&#9201; Time-Trap Detector (&gt;90s &amp; Wrong/Skipped)</strong>
+                <strong style="font-size:14px; color:var(--warning-text); display:inline-flex; align-items:center; gap:6px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 2h6"></path></svg><span>Time-Trap Detector (&gt;90s &amp; Wrong/Skipped)</span></strong>
                 <span id="res-ts-summary" class="badge badge-danger">0 Time Sinks</span>
               </div>
               <div id="res-ts-wasted" style="font-size:12px; color:var(--warning-text); margin-top:4px;"></div>
@@ -1859,14 +1986,14 @@
           </div>
 
           <!-- Exam Psychology & Behavioral Analytics -->
-          <div style="margin-bottom:16px;">
+          <div class="res-section-split">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
               <strong style="font-size:15px;">Exam Psychology &amp; Behavioral Analytics</strong>
               <span class="badge badge-primary">First-Instinct Audit &bull; Fatigue Curve</span>
             </div>
 
             <!-- First-Instinct Audit -->
-            <div style="padding:14px; border-radius:14px; background:var(--primary-soft); border:1px solid var(--primary-border); margin-bottom:12px;">
+            <div class="res-panel res-panel-primary" style="margin-bottom:14px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
                 <div>
                   <strong style="font-size:14px; color:var(--primary-text);">First-Instinct Audit (Initial Pick vs Final Answer)</strong>
@@ -1877,24 +2004,24 @@
               <div class="grid-3">
                 <div style="background:var(--surface); border:1px solid var(--danger-border); border-radius:10px; padding:10px; text-align:center;">
                   <div style="font-size:11px; font-weight:800; color:var(--danger-text);">Right &rarr; Wrong</div>
-                  <div id="res-chg-rw" style="font-size:22px; font-weight:800; color:var(--danger-dark);">0</div>
+                  <div id="res-chg-rw" class="res-num-lg" style="color:var(--danger-text);">0</div>
                   <div style="font-size:11px; color:var(--text-subtle);">Overthinking</div>
                 </div>
                 <div style="background:var(--surface); border:1px solid var(--success-border); border-radius:10px; padding:10px; text-align:center;">
                   <div style="font-size:11px; font-weight:800; color:var(--success-text);">Wrong &rarr; Right</div>
-                  <div id="res-chg-wr" style="font-size:22px; font-weight:800; color:var(--success-dark);">0</div>
+                  <div id="res-chg-wr" class="res-num-lg" style="color:var(--success-text);">0</div>
                   <div style="font-size:11px; color:var(--text-subtle);">Good Catches</div>
                 </div>
                 <div style="background:var(--surface); border:1px solid var(--border-strong); border-radius:10px; padding:10px; text-align:center;">
                   <div style="font-size:11px; font-weight:800; color:var(--text-muted);">Wrong &rarr; Wrong</div>
-                  <div id="res-chg-ww" style="font-size:22px; font-weight:800; color:var(--text);">0</div>
+                  <div id="res-chg-ww" class="res-num-lg" style="color:var(--text);">0</div>
                   <div style="font-size:11px; color:var(--text-subtle);">Neutral Switch</div>
                 </div>
               </div>
             </div>
 
             <!-- 30-Minute Fatigue Curve -->
-            <div style="padding:14px; border-radius:14px; background:var(--surface-alt); border:1px solid var(--border);">
+            <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
                 <strong style="font-size:14px;">Fatigue Curve (Interval Attempt Volume &amp; Accuracy)</strong>
                 <span id="res-fatigue-note" style="font-size:11px; color:var(--text-subtle); font-weight:700;">6 Equal Exam Intervals</span>
@@ -1918,7 +2045,7 @@
           </div>
 
           <!-- Chapter-Wise Weakness Heatmap -->
-          <div>
+          <div class="res-section-split" style="margin-bottom:0;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <strong style="font-size:15px;">Chapter-Wise Weakness Heatmap (Weakest &rarr; Strongest)</strong>
               <span style="font-size:11px; color:var(--text-subtle); font-weight:700;">Sorted by Accuracy %</span>
@@ -2051,7 +2178,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong>Unfinished Exam Detected</strong>
-        <button type="button" id="btn-resume-x" class="hdr-btn">&times;</button>
+        <button type="button" id="btn-resume-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <p style="margin-top:0; font-size:13px; color:var(--text-muted);">Auto-save found an active exam session on this device:</p>
@@ -2070,7 +2197,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong>Save Syllabus Preset</strong>
-        <button type="button" id="btn-preset-x" class="hdr-btn">&times;</button>
+        <button type="button" id="btn-preset-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <label for="input-preset-name" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Preset Name (e.g., "Part Test 01" or "Electrostatics + Human Phys")</label>
@@ -2088,25 +2215,25 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong>Confirm Exam Submission</strong>
-        <button type="button" id="btn-submit-x" class="hdr-btn">&times;</button>
+        <button type="button" id="btn-submit-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="grid-2" style="gap:10px; margin-bottom:12px;">
           <div style="padding:10px; border-radius:10px; background:var(--success-soft); border:1px solid var(--success-border);">
             <div style="font-size:11px; font-weight:700; color:var(--success-text);">Answered</div>
-            <div id="sub-cnt-ans" style="font-size:22px; font-weight:800; color:var(--success-text);">0</div>
+            <div id="sub-cnt-ans" class="res-num-lg" style="color:var(--success-text);">0</div>
           </div>
           <div style="padding:10px; border-radius:10px; background:var(--danger-soft); border:1px solid var(--danger-border);">
             <div style="font-size:11px; font-weight:700; color:var(--danger-text);">Not Answered</div>
-            <div id="sub-cnt-notans" style="font-size:22px; font-weight:800; color:var(--danger-text);">0</div>
+            <div id="sub-cnt-notans" class="res-num-lg" style="color:var(--danger-text);">0</div>
           </div>
           <div style="padding:10px; border-radius:10px; background:var(--purple-soft); border:1px solid var(--purple-border);">
             <div style="font-size:11px; font-weight:700; color:var(--purple-text);">Marked for Review</div>
-            <div id="sub-cnt-rev" style="font-size:22px; font-weight:800; color:var(--purple-text);">0</div>
+            <div id="sub-cnt-rev" class="res-num-lg" style="color:var(--purple-text);">0</div>
           </div>
           <div style="padding:10px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border-strong);">
             <div style="font-size:11px; font-weight:700; color:var(--text-muted);">Not Visited</div>
-            <div id="sub-cnt-notvis" style="font-size:22px; font-weight:800;">0</div>
+            <div id="sub-cnt-notvis" class="res-num-lg">0</div>
           </div>
         </div>
         <p style="font-size:12px; color:var(--text-muted); margin:0;">Questions that are both <strong>Answered</strong> and <strong>Marked for Review</strong> are evaluated under +4 / -1 scoring.</p>
@@ -2123,7 +2250,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong>Import Anti-Repeat Concepts</strong>
-        <button type="button" id="btn-impcon-x" class="hdr-btn">&times;</button>
+        <button type="button" id="btn-impcon-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <p style="margin-top:0; font-size:12px; color:var(--text-muted);">Paste lines in <code>Q# | Chapter | Concept</code> or <code>Mock | Chapter | Concept</code> format (or upload a <code>used_concepts.txt</code> file).</p>
@@ -2144,7 +2271,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong>Hub Backup &amp; Restore</strong>
-        <button type="button" id="btn-backup-x" class="hdr-btn">&times;</button>
+        <button type="button" id="btn-backup-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <p style="margin-top:0; font-size:13px; color:var(--text-muted);">Export everything (completed mocks, anti-repeat concepts, syllabus presets, mock number, and active lens) as a single JSON file, or restore a previous backup.</p>
@@ -2165,7 +2292,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong id="confirm-title">Confirm Action</strong>
-        <button type="button" id="btn-confirm-x" class="hdr-btn">&times;</button>
+        <button type="button" id="btn-confirm-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <p id="confirm-msg" style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.55;"></p>
@@ -2438,7 +2565,7 @@
           history: [],
           syllabusDraft: { mode: 'subject', phy: '', chem: '', bio: '', single: '', extra: '' },
           syllabusPresets: [],
-          prefs: { darkMode: false, fontSize: 'md' }
+          prefs: { darkMode: true, fontSize: 'md' }
         };
       }
 
@@ -2495,11 +2622,21 @@
         };
       }
 
+      const THEME_ICONS = {
+        sun: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>',
+        moon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+        clockSm: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 2h6"></path></svg>'
+      };
+
       function applyPreferences() {
-        document.documentElement.setAttribute('data-theme', hubData.prefs.darkMode ? 'dark' : 'light');
+        const isDark = !!hubData.prefs.darkMode;
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-fontsize', hubData.prefs.fontSize);
-        setText('btn-toggle-dark', hubData.prefs.darkMode ? 'Light Mode' : 'Dark Mode');
-        setText('btn-exam-dark', hubData.prefs.darkMode ? 'Light' : 'Dark');
+        const meta = $('themeColorMeta');
+        if (meta) meta.setAttribute('content', isDark ? '#0c0c12' : '#f5f3fa');
+        const btnMarkup = (isDark ? THEME_ICONS.sun : THEME_ICONS.moon) + `<span>${isDark ? 'Light' : 'Dark'}</span>`;
+        if ($('btn-toggle-dark')) $('btn-toggle-dark').innerHTML = btnMarkup;
+        if ($('btn-exam-dark')) $('btn-exam-dark').innerHTML = btnMarkup;
         document.querySelectorAll('.font-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.font === hubData.prefs.fontSize);
         });
@@ -3030,7 +3167,7 @@
           + PRISTINE_SCRIPT_TEXT.slice(iEnd + mEnd.length);
         const docTitle = `${escapeHtml(pack.mockLabel)} — NEET (UG) CBT MOCKS :-by vishu`;
         const outHtml = '<!DOCTYPE html>\n'
-          + '<html lang="en" data-theme="light">\n'
+          + '<html lang="en" data-theme="dark">\n'
           + '<head>\n'
           + '  <meta charset="UTF-8" />\n'
           + '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n'
@@ -3289,7 +3426,13 @@
         const st = activeExam.state[activeExam.currentPos];
         if (st) {
           const liveDelta = activeExam.qStartMs ? (Date.now() - activeExam.qStartMs) / 1000 : 0;
-          setText('q-stopwatch', `⏱ ${formatMinSec((st.timeSpent || 0) + Math.max(0, liveDelta))}`);
+          const swEl = $('q-stopwatch');
+          const swTxt = formatMinSec((st.timeSpent || 0) + Math.max(0, liveDelta));
+          if (swEl) {
+            const valEl = swEl.querySelector('.sw-val');
+            if (valEl) valEl.textContent = swTxt;
+            else swEl.textContent = swTxt;
+          }
         }
       }
 
@@ -3439,6 +3582,7 @@
             xBtn.className = `opt-elim-btn${isElim ? ' active' : ''}`;
             xBtn.innerHTML = '&times;';
             xBtn.title = isElim ? 'Restore option' : 'Strike out option';
+            xBtn.setAttribute('aria-label', xBtn.title);
 
             const toggleElim = (e) => {
               e.stopPropagation();
@@ -3779,10 +3923,10 @@
                   <strong style="font-size:14px;">${name}</strong>
                   <span class="badge badge-primary">${s.score} / ${s.max}</span>
                 </div>
-                <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); flex-wrap:wrap; gap:6px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); flex-wrap:wrap; gap:6px; font-variant-numeric:tabular-nums;">
                   <span>Att: <strong>${s.attempted}/${s.total}</strong></span>
-                  <span style="color:var(--success-dark); font-weight:700;">${s.correct}✓</span>
-                  <span style="color:var(--danger-dark); font-weight:700;">${s.incorrect}✗</span>
+                  <span style="color:var(--success-text); font-weight:700;">${s.correct}✓</span>
+                  <span style="color:var(--danger-text); font-weight:700;">${s.incorrect}✗</span>
                   <span>Acc: <strong>${acc}%</strong></span>
                   <span class="mono">Avg: ${formatShortSec(avg)}</span>
                 </div>
@@ -3801,7 +3945,7 @@
             ? r.subjectTimeSplit.map((st) => st.sec > 0 ? `<div class="${barClasses[st.name]}" style="width:${st.pct.toFixed(2)}%"></div>` : '').join('')
             : '<div style="width:100%; background:var(--border-strong);"></div>';
           legEl.innerHTML = r.subjectTimeSplit.map((st) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; border-radius:8px; background:var(--surface); border:1px solid var(--border);">
+            <div class="res-legend-row">
               <span style="display:flex; align-items:center; gap:7px; font-weight:700;"><span class="legend-dot ${barClasses[st.name]}"></span>${st.name}</span>
               <span class="mono" style="font-weight:700;">${formatMinSec(st.sec)} (${st.pctStr}) &bull; Avg ${formatShortSec(st.avg)}/Q</span>
             </div>
@@ -3856,7 +4000,7 @@
                 <div class="fatigue-track"><div class="fatigue-fill" style="height:${h}%; background:${col};"></div></div>
                 <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
                   <span>Att: <strong>${b.attempted}</strong></span>
-                  <span><strong style="color:var(--success-dark);">${b.correct}✓</strong> / <strong style="color:var(--danger-dark);">${b.incorrect}✗</strong></span>
+                  <span><strong style="color:var(--success-text);">${b.correct}✓</strong> / <strong style="color:var(--danger-text);">${b.incorrect}✗</strong></span>
                 </div>
               </div>
             `;
@@ -3867,8 +4011,8 @@
             <tr>
               <td><strong>${b.label}</strong></td>
               <td class="num">${b.attempted}</td>
-              <td class="num" style="color:var(--success-dark); font-weight:700;">${b.correct}</td>
-              <td class="num" style="color:var(--danger-dark); font-weight:700;">${b.incorrect}</td>
+              <td class="num" style="color:var(--success-text); font-weight:700;">${b.correct}</td>
+              <td class="num" style="color:var(--danger-text); font-weight:700;">${b.incorrect}</td>
               <td class="right"><strong>${b.accStr}</strong></td>
             </tr>
           `).join('');
@@ -3887,8 +4031,8 @@
                 <td><strong>${escapeHtml(ch.chapter)}</strong></td>
                 <td>${ch.subject}</td>
                 <td class="num">${ch.attempted}/${ch.total}</td>
-                <td class="num" style="color:var(--success-dark); font-weight:700;">${ch.correct}</td>
-                <td class="num" style="color:var(--danger-dark); font-weight:700;">${ch.incorrect}</td>
+                <td class="num" style="color:var(--success-text); font-weight:700;">${ch.correct}</td>
+                <td class="num" style="color:var(--danger-text); font-weight:700;">${ch.incorrect}</td>
                 <td class="num mono">${formatShortSec(ch.avgTime)}</td>
                 <td class="num"><strong>${ch.accStr}</strong></td>
                 <td class="right">${badge}</td>
@@ -3967,7 +4111,7 @@
                 <span class="badge badge-primary">Q. ${q.id}</span>
                 <span class="badge badge-neutral">${q.subject}</span>
                 <span class="badge badge-warning">${escapeHtml(q.chapter)}</span>
-                <span class="badge badge-neutral mono">&#9201; ${formatShortSec(timeSpent)}</span>
+                <span class="badge badge-neutral mono">${THEME_ICONS.clockSm}<span>${formatShortSec(timeSpent)}</span></span>
                 ${isTimeSink ? '<span class="badge badge-danger">TIME SINK (&gt;90s)</span>' : ''}
                 ${chgBadge}
               </div>
@@ -4278,6 +4422,7 @@
           del.className = 'btn btn-danger-soft btn-sm';
           del.innerHTML = '&times;';
           del.title = 'Delete this concept';
+          del.setAttribute('aria-label', 'Delete this concept');
           del.addEventListener('click', () => {
             hubData.concepts.splice(idx, 1);
             saveHubData();
@@ -4974,8 +5119,17 @@
           if (typeof fn === 'function') fn();
         });
 
-        // Keyboard Shortcuts (Exam View Only, Disabled in Inputs & Modals)
+        // Escape key closes open modals & mobile drawer; Exam shortcuts stay isolated to exam view
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const drawer = $('mobile-drawer');
+            if (drawer && drawer.classList.contains('open')) { closeMobileDrawer(); return; }
+            for (const id of ['modal-confirm', 'modal-backup', 'modal-submit', 'modal-preset', 'modal-import-concepts', 'modal-resume']) {
+              const el = $(id);
+              if (el && !el.classList.contains('hidden')) { el.classList.add('hidden'); return; }
+            }
+            return;
+          }
           if (currentView !== 'exam' || !activeExam) return;
           const modalOpen = ['modal-submit', 'modal-confirm', 'modal-backup', 'modal-resume', 'modal-preset', 'modal-import-concepts'].some((id) => {
             const el = $(id); return el && !el.classList.contains('hidden');

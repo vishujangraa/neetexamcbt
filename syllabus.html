@@ -24,10 +24,10 @@
     --bg-hover: #232336;
     --bg-input: #12121b;
     --border: rgba(196, 181, 253, 0.14);
-    --border-strong: rgba(196, 181, 253, 0.28);
+    --border-strong: rgba(196, 181, 253, 0.36);
     --text: #f3f1fa;
     --text-muted: #a49fc0;
-    --text-dim: #8a84a6;
+    --text-dim: #948eb3;
     --accent: #b794f6;
     --accent-bright: #d4bffc;
     --accent-ink: #110d1b;
@@ -61,10 +61,10 @@
     --bg-hover: #efeaf8;
     --bg-input: #ffffff;
     --border: rgba(91, 63, 168, 0.14);
-    --border-strong: rgba(91, 63, 168, 0.30);
+    --border-strong: rgba(91, 63, 168, 0.42);
     --text: #1c1829;
     --text-muted: #5a5370;
-    --text-dim: #736b8a;
+    --text-dim: #655d7d;
     --accent: #7c3aed;
     --accent-bright: #6d28d9;
     --accent-ink: #ffffff;
@@ -72,7 +72,7 @@
     --accent-border: rgba(124, 58, 237, 0.28);
     --hw-bg: #fffbeb;
     --hw-border: #d97706;
-    --hw-text: #b45309;
+    --hw-text: #92400e;
     --hw-badge: rgba(217, 119, 6, 0.14);
     --ok: #059669;
     --ok-fill: #059669;
@@ -120,30 +120,111 @@
     height: 13px;
   }
 
-  .container {
+  /* Unified App Topbar matching index.html */
+  .topbar {
+    background: var(--bg-elev);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
-  }
-
-  /* Header */
-  header {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 18px 16px;
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 14px;
-  }
-
-  .header-nav {
+    padding: 9px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #e9d5ff, #ba98f8);
+    color: #3b0764;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+  }
+  .brand-logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .brand-text { min-width: 0; }
+  .brand-title {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-sub);
+    padding: 4px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    max-width: 100%;
+  }
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 12px;
+    min-height: 36px;
+    line-height: 1.2;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+  }
+  .nav-tab:active { transform: scale(0.97); }
+  .nav-tab.active { background: var(--accent); color: var(--accent-ink); }
+  .nav-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-tab:hover:not(.active) { color: var(--text); background: var(--accent-soft); }
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px calc(16px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  }
+
+  /* Header */
+  .page-header {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
   }
 
   .header-nav-right {
@@ -186,7 +267,7 @@
     color: var(--accent-bright);
     border: 1px solid var(--accent-border);
     padding: 2px 9px;
-    border-radius: 999px;
+    border-radius: 6px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -276,13 +357,6 @@
 
   button.danger {
     color: var(--danger);
-  }
-
-  .btn-hub {
-    background: var(--bg-sub);
-    border-color: var(--border-strong);
-    color: var(--text);
-    padding: 6px 11px;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -749,7 +823,7 @@
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
     padding: 1px 8px;
-    border-radius: 999px;
+    border-radius: 6px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -1099,27 +1173,66 @@
   .modal p { margin: 0 0 18px; font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
-  /* Tablet breakpoint */
+  /* Tablet & Split-Pane breakpoints */
   @media (max-width: 1024px) {
     .stats-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
+  @media (max-width: 960px) {
+    .topbar-inner {
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .nav-tabs {
+      order: 3;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      flex: 1 0 auto;
+      padding: 8px 11px;
+    }
+  }
+
+  /* Keep header actions balanced in a 3x2 grid across mid/split-pane widths (~600-880px) so Reset never orphans on row 2 */
+  @media (max-width: 880px) and (min-width: 601px) {
+    .header-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .header-actions button, .header-actions .btn {
+      width: 100%;
+      padding: 7px 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
   /* Mobile (~390px) & Touch Hygiene */
   @media (max-width: 768px), (pointer: coarse) {
-    button, .btn, .pill, .collapse-btn, .hw-toggle-btn, .del-btn, .add-sub-btn, .add-unit-btn {
+    button, .btn, .nav-tab, .pill, .collapse-btn, .hw-toggle-btn, .del-btn, .add-sub-btn, .add-unit-btn {
       min-height: 44px;
+    }
+    .pill {
+      min-width: 44px;
+      justify-content: center;
     }
     .chk-wrap.unit-main {
       min-width: 44px;
       min-height: 44px;
-      margin: -10px 0 -10px -10px;
+      margin: -10px 0 -10px -8px;
     }
     .chk-wrap.sub-chk {
       min-width: 44px;
       min-height: 44px;
-      margin: -10px -6px -10px -10px;
+      margin: -10px -6px -10px -8px;
     }
     .chk-wrap.rev-chk {
       min-width: 44px;
@@ -1156,33 +1269,27 @@
 
   @media (max-width: 680px) {
     .container {
-      padding: calc(10px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+      padding: 10px calc(12px + env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
     }
-    header {
+    .topbar-inner {
+      padding: 7px 12px;
+      gap: 6px;
+    }
+    .brand { gap: 6px; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; }
+    .brand-title { font-size: 13px; }
+    .brand-sub { display: none; }
+    .header-nav-right { gap: 6px; margin-left: auto; }
+    .save-status { padding: 4px 8px; font-size: 0.72rem; }
+    .nav-tabs { padding: 3px; gap: 3px; }
+    .nav-tab { padding: 0 9px; font-size: 12px; }
+    .page-header {
       padding: 12px;
       border-radius: 14px;
       margin-bottom: 12px;
     }
-    .header-nav {
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-    }
     .candidate-input {
       width: 100%;
-    }
-    .header-actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-    }
-    .header-actions button, .header-actions .btn {
-      width: 100%;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .stats-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1254,7 +1361,32 @@
     }
     .unit-notes {
       width: 100%;
+      min-height: 54px;
     }
+  }
+
+  @media (max-width: 600px) {
+    .header-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+    .header-actions button, .header-actions .btn {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .unit-controls .rev-group { order: 1; }
+    .unit-controls .collapse-btn { order: 2; margin-left: auto; }
+    .unit-controls .del-btn { order: 3; }
+    .unit-controls .date-input { order: 4; flex: 1 1 100%; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1285,8 +1417,8 @@
       --ok: #059669;
     }
     body { background: #fff !important; color: #111 !important; }
-    .toolbar, .header-nav, .header-actions, .collapse-btn, .add-sub-btn, .add-unit-btn, .del-btn, .edit-banner, .toast, .footer-note, .save-status { display: none !important; }
-    header { box-shadow: none !important; border: 1px solid #ccc; background: #fff !important; }
+    .topbar, .toolbar, .header-actions, .collapse-btn, .add-sub-btn, .add-unit-btn, .del-btn, .edit-banner, .toast, .footer-note, .save-status { display: none !important; }
+    .page-header { box-shadow: none !important; border: 1px solid #ccc; background: #fff !important; }
     .unit-card { break-inside: avoid; box-shadow: none !important; margin-bottom: 8px; }
     .unit-card.collapsed .unit-body { display: block !important; }
     .unit-card.high-weightage { background: #fffbeb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1297,25 +1429,36 @@
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="header-nav">
-      <a href="./index.html" class="btn btn-hub" title="Return to MOCKS FOR GRACY">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-        <span>Mocks Hub</span>
-      </a>
-      <div class="header-nav-right">
-        <div class="save-status" id="saveStatus" title="Changes auto-save in your browser">
-          <span class="save-dot"></span>
-          <span id="saveText">Auto-saved</span>
-        </div>
-        <button id="themeBtn" type="button" title="Switch Dark / Light theme">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-          <span>Light</span>
-        </button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="MOCKS FOR GRACY by vishu"><defs><linearGradient id="lavBgSyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#ba98f8"/></linearGradient></defs><rect width="100" height="100" fill="url(#lavBgSyl)"/><rect x="6" y="6" width="88" height="88" rx="18" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/><text x="50" y="36" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="900" font-size="18.5" fill="#3b0764">MOCKS</text><line x1="18" y1="47" x2="36" y2="47" stroke="#6b21a8" stroke-opacity="0.45" stroke-width="1.2"/><text x="50" y="51" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="10.5" fill="#581c87">FOR</text><line x1="64" y1="47" x2="82" y2="47" stroke="#6b21a8" stroke-opacity="0.45" stroke-width="1.2"/><text x="50" y="72" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="900" font-size="19.5" fill="#3b0764">GRACY</text><text x="86" y="88" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-style="italic" font-weight="700" font-size="8.2" fill="#581c87">by vishu</text></svg></div>
+      <div class="brand-text">
+        <div class="brand-title">NEET UG Hub</div>
+        <div class="brand-sub">Offline CBT Command Center &amp; Engine :- by vishu</div>
       </div>
     </div>
 
+    <nav class="nav-tabs" aria-label="Main views">
+      <a href="./index.html" class="nav-tab" title="Return to Command Center">Command Center</a>
+      <a href="./syllabus.html" class="nav-tab active" aria-current="page">Syllabus</a>
+    </nav>
+
+    <div class="header-nav-right">
+      <div class="save-status" id="saveStatus" title="Changes auto-save in your browser">
+        <span class="save-dot"></span>
+        <span id="saveText">Auto-saved</span>
+      </div>
+      <button id="themeBtn" type="button" title="Switch Dark / Light theme">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <span>Light</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="page-header" aria-label="Syllabus header and actions">
     <div class="header-top">
       <div class="title-block">
         <h1>
@@ -1354,7 +1497,7 @@
         <span>Reset</span>
       </button>
     </div>
-  </header>
+  </section>
 
   <section class="stats-grid" id="statsGrid" aria-label="Progress summary"></section>
 
@@ -2235,6 +2378,11 @@
   });
   document.getElementById("confirmModal").addEventListener("click", e => {
     if (e.target.id === "confirmModal") closeConfirm();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.getElementById("confirmModal").classList.contains("show")) {
+      closeConfirm();
+    }
   });
 
   document.getElementById("searchInput").addEventListener("input", e => {
