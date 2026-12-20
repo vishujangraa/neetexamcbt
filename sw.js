@@ -1,7 +1,8 @@
-const CACHE_NAME = 'neet-cbt-hub-v4';
+const CACHE_NAME = 'neet-cbt-hub-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './syllabus.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -38,18 +39,28 @@ self.addEventListener('fetch', (event) => {
     || reqUrl.pathname.endsWith('.html');
 
   if (isHtmlNav) {
+    const cacheKey = reqUrl.pathname.endsWith('/syllabus.html')
+      ? './syllabus.html'
+      : (reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('/index.html'))
+        ? './index.html'
+        : event.request;
+
     // Network-first for HTML so GitHub Pages updates arrive automatically,
-    // with instant offline fallback to cached index.html.
+    // caching each page under its own key with offline fallback.
     event.respondWith(
       fetch(event.request)
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy)).catch(() => {});
           }
           return response;
         })
-        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
+        .catch(() =>
+          caches.match(cacheKey)
+            .then((cached) => cached || caches.match('./index.html'))
+            .then((cached) => cached || caches.match('./'))
+        )
     );
     return;
   }
@@ -68,3 +79,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
