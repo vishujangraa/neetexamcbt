@@ -427,9 +427,12 @@
     .btn-success { background: var(--success-dark); color: #fff; }
     .btn-warning { background: var(--warning); color: var(--warning-on); }
     .btn-danger { background: var(--danger-dark); color: #fff; }
-    .btn-danger-soft { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
-    .btn-purple-soft { background: var(--purple-soft); color: var(--purple-text); border-color: var(--purple-border); }
-    .btn-purple-solid { background: var(--purple); color: #fff; border-color: rgba(201, 173, 255, 0.35); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger-text); border-color: rgba(244, 138, 148, 0.62); }
+    html[data-theme="light"] .btn-danger-soft { border-color: rgba(185, 28, 28, 0.60); }
+    .btn-purple-soft, #q-marked-pill { background: var(--purple-soft); color: var(--purple-text); border-color: rgba(201, 173, 255, 0.60); }
+    html[data-theme="light"] .btn-purple-soft, html[data-theme="light"] #q-marked-pill { border-color: var(--purple); }
+    .btn-purple-solid { background: var(--purple); color: #fff; border-color: var(--accent); }
+    html[data-theme="light"] .btn-purple-solid { border-color: var(--purple-dark); }
     .btn-dark { background: var(--surface-alt); color: var(--text); border-color: var(--border-strong); }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
 
@@ -966,7 +969,7 @@
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface-alt);
       color: var(--text-subtle);
       font-size: 15px;
@@ -1031,6 +1034,7 @@
     .dot-notans { background: var(--danger); }
     .dot-notvis { background: var(--text-subtle); }
     .dot-rev { background: var(--purple); }
+    html[data-theme="dark"] .dot-rev { box-shadow: 0 0 0 1.5px var(--accent); }
     .dot-ansrev { background: var(--purple); box-shadow: inset 0 0 0 3px var(--success); }
 
     .palette-grid {
@@ -1152,7 +1156,7 @@
       padding: 5px 10px;
       border-radius: 8px;
       background: var(--surface);
-      border: 1px solid var(--warning-border);
+      border: 1px solid var(--warning);
       font-size: 11px;
       font-weight: 800;
       color: var(--danger-text);
@@ -1424,6 +1428,25 @@
       border: 1px solid var(--border);
     }
 
+    .nav-label-short { display: none; }
+    .nav-label-full { display: inline; }
+    .fatigue-table td:first-child { white-space: nowrap; }
+    .step-b-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .step-b-actions-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* =========================================================================
        MOBILE (~390px) HEADER, NAV TABS & TOUCH TARGET HYGIENE
        ========================================================================= */
@@ -1455,7 +1478,7 @@
       .nav-tab, .hdr-btn, .btn, .btn-sm, .subj-tab, .syl-tab, .mtag-btn, .ts-chip, .stepper-btn, .opt-elim-btn, #q-marked-pill, .maker-batches-summary {
         min-height: 44px;
       }
-      .hdr-btn, .stepper-btn, .opt-elim-btn {
+      .hdr-btn, .stepper-btn, .opt-elim-btn, #concepts-tbody .btn-sm {
         min-width: 44px;
       }
       .font-btn {
@@ -1483,7 +1506,7 @@
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .topbar {
         position: relative;
       }
@@ -1491,49 +1514,116 @@
         padding: 12px calc(12px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
       }
       .topbar-inner {
-        padding: 8px 12px;
-        gap: 8px;
-      }
-      .brand {
+        padding: 7px 10px;
         gap: 6px;
       }
+      .brand {
+        gap: 5px;
+      }
       .brand-logo {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         border-radius: 8px;
       }
       .brand-title {
-        font-size: 13.5px;
+        font-size: 12.5px;
       }
       .brand-sub {
         display: none;
       }
       .topbar-actions {
-        width: 100%;
-        justify-content: space-between;
-        gap: 6px;
-        margin-left: 0;
+        width: auto;
+        margin-left: auto;
+        justify-content: flex-end;
+        gap: 4px;
       }
       .font-toggle {
-        padding: 2px;
-        gap: 2px;
+        padding: 1px;
+        gap: 1px;
       }
       .font-btn {
         min-width: 44px;
-        padding: 0 6px;
+        padding: 0 2px;
         font-size: 12px;
       }
       .hdr-btn {
-        padding: 0 10px;
-        font-size: 12px;
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+      .nav-label-full {
+        display: none;
+      }
+      .nav-label-short {
+        display: inline;
       }
       .nav-tabs {
         padding: 3px;
         gap: 3px;
+        overflow-x: visible;
       }
       .nav-tab {
-        padding: 0 9px;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 6px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #btn-toggle-dark {
+        padding: 0;
+        width: 44px;
+      }
+      #btn-toggle-dark span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .topbar-inner {
+        padding: 7px 8px;
+      }
+      .brand-logo {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-title {
+        font-size: 12.5px;
+      }
+      .font-btn {
+        min-width: 38px;
+      }
+      #btn-open-backup {
+        padding: 0 7px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .exam-bar-sub-inner {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 6px;
+      }
+      .exam-bar-sub-inner .subj-tab {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 6px 8px;
         font-size: 12px;
+        text-align: center;
+      }
+      .exam-bar-sub-inner > div:last-child {
+        width: 100%;
+        margin-left: 0 !important;
+        justify-content: space-between;
+        padding-top: 2px;
+      }
+      .step-b-actions-bar,
+      .step-b-actions-main {
+        width: 100%;
+      }
+      .step-b-actions-bar .btn,
+      .step-b-actions-main .btn {
+        width: 100%;
       }
       .exam-bar-controls {
         width: 100%;
@@ -1629,20 +1719,20 @@
         </div>
 
         <nav class="nav-tabs" aria-label="Main views">
-          <button type="button" id="nav-hub" class="nav-tab active">Command Center</button>
-          <button type="button" id="nav-history" class="nav-tab">History &amp; Backup</button>
-          <button type="button" id="nav-results" class="nav-tab hidden">Last Results</button>
+          <button type="button" id="nav-hub" class="nav-tab active"><span class="nav-label-full">Command Center</span><span class="nav-label-short">Hub</span></button>
+          <button type="button" id="nav-history" class="nav-tab"><span class="nav-label-full">History &amp; Backup</span><span class="nav-label-short">History</span></button>
+          <button type="button" id="nav-results" class="nav-tab hidden"><span class="nav-label-full">Last Results</span><span class="nav-label-short">Results</span></button>
           <a href="./syllabus.html" id="nav-syllabus" class="nav-tab">Syllabus</a>
         </nav>
 
         <div class="topbar-actions">
           <div class="font-toggle" title="Question &amp; Reading Font Size">
-            <button type="button" data-font="sm" class="font-btn">S</button>
-            <button type="button" data-font="md" class="font-btn active">M</button>
-            <button type="button" data-font="lg" class="font-btn">L</button>
+            <button type="button" data-font="sm" class="font-btn" aria-label="Small question text">S</button>
+            <button type="button" data-font="md" class="font-btn active" aria-label="Medium question text">M</button>
+            <button type="button" data-font="lg" class="font-btn" aria-label="Large question text">L</button>
           </div>
           <button type="button" id="btn-open-backup" class="hdr-btn" title="Backup / Restore">Backup</button>
-          <button type="button" id="btn-toggle-dark" class="hdr-btn" title="Switch Dark / Light theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Light</span></button>
+          <button type="button" id="btn-toggle-dark" class="hdr-btn" title="Switch Dark / Light theme" aria-label="Switch Dark or Light theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Light</span></button>
         </div>
       </div>
     </header>
@@ -1695,9 +1785,9 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <span id="hub-mock-label" class="metric-value">Mock 01</span>
             <div class="stepper">
-              <button type="button" id="btn-mock-dec" class="stepper-btn" title="Decrease mock number">&minus;</button>
+              <button type="button" id="btn-mock-dec" class="stepper-btn" title="Decrease mock number" aria-label="Decrease mock number">&minus;</button>
               <input type="number" id="hub-mock-num" class="input stepper-input" min="1" max="999" value="1" aria-label="Next Mock Number" />
-              <button type="button" id="btn-mock-inc" class="stepper-btn" title="Increase mock number">+</button>
+              <button type="button" id="btn-mock-inc" class="stepper-btn" title="Increase mock number" aria-label="Increase mock number">+</button>
             </div>
           </div>
           <div class="metric-sub">Auto-increments after each real mock</div>
@@ -1879,8 +1969,8 @@
           </details>
 
           <!-- Action Bar -->
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--border);">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="step-b-actions-bar">
+            <div class="step-b-actions-main">
               <label for="launch-duration-min" style="font-size:12px; font-weight:800; color:var(--text-muted);">Timer (minutes):</label>
               <input type="number" id="launch-duration-min" class="input" style="width:90px; font-weight:800; text-align:center;" min="1" max="600" value="180" />
               <button type="button" id="btn-launch-exam" class="btn btn-success btn-lg" disabled>Launch Exam (0 Qs)</button>
@@ -1983,11 +2073,11 @@
 
           <div class="exam-bar-controls">
             <div class="font-toggle" title="Question Font Size">
-              <button type="button" data-font="sm" class="font-btn">S</button>
-              <button type="button" data-font="md" class="font-btn active">M</button>
-              <button type="button" data-font="lg" class="font-btn">L</button>
+              <button type="button" data-font="sm" class="font-btn" aria-label="Small question text">S</button>
+              <button type="button" data-font="md" class="font-btn active" aria-label="Medium question text">M</button>
+              <button type="button" data-font="lg" class="font-btn" aria-label="Large question text">L</button>
             </div>
-            <button type="button" id="btn-exam-dark" class="hdr-btn" title="Switch Dark / Light theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Light</span></button>
+            <button type="button" id="btn-exam-dark" class="hdr-btn" title="Switch Dark / Light theme" aria-label="Switch Dark or Light theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span>Light</span></button>
             <div id="exam-timer-pill" class="timer-pill mono">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 2h6"></path><path d="M12 2v3"></path></svg>
               <span id="exam-timer-display">03:00:00</span>
@@ -2215,7 +2305,7 @@
               </div>
               <div id="res-fatigue-grid" class="grid-6" style="margin-bottom:12px;"></div>
               <div class="table-wrap">
-                <table>
+                <table class="fatigue-table">
                   <thead>
                     <tr>
                       <th>Interval</th>
@@ -2361,10 +2451,10 @@
        MODALS (CUSTOM IN-APP MODALS — ZERO alert() / confirm() / prompt())
        ========================================================================= -->
   <!-- Resume Unfinished Exam Modal -->
-  <div id="modal-resume" class="modal-overlay hidden">
+  <div id="modal-resume" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-resume-title">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Unfinished Exam Detected</strong>
+        <strong id="modal-resume-title">Unfinished Exam Detected</strong>
         <button type="button" id="btn-resume-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -2380,10 +2470,10 @@
   </div>
 
   <!-- Save Syllabus Preset Modal -->
-  <div id="modal-preset" class="modal-overlay hidden">
+  <div id="modal-preset" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-preset-title">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Save Syllabus Preset</strong>
+        <strong id="modal-preset-title">Save Syllabus Preset</strong>
         <button type="button" id="btn-preset-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -2398,10 +2488,10 @@
   </div>
 
   <!-- Submit Confirmation Modal -->
-  <div id="modal-submit" class="modal-overlay hidden">
+  <div id="modal-submit" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-submit-title">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Confirm Exam Submission</strong>
+        <strong id="modal-submit-title">Confirm Exam Submission</strong>
         <button type="button" id="btn-submit-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -2433,10 +2523,10 @@
   </div>
 
   <!-- Import Concepts Modal -->
-  <div id="modal-import-concepts" class="modal-overlay hidden">
+  <div id="modal-import-concepts" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-impcon-title">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Import Anti-Repeat Concepts</strong>
+        <strong id="modal-impcon-title">Import Anti-Repeat Concepts</strong>
         <button type="button" id="btn-impcon-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -2454,10 +2544,10 @@
   </div>
 
   <!-- Quick Backup / Restore Modal -->
-  <div id="modal-backup" class="modal-overlay hidden">
+  <div id="modal-backup" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-backup-title">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Hub Backup &amp; Restore</strong>
+        <strong id="modal-backup-title">Hub Backup &amp; Restore</strong>
         <button type="button" id="btn-backup-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -2475,7 +2565,7 @@
   </div>
 
   <!-- Generic Confirm Modal -->
-  <div id="modal-confirm" class="modal-overlay hidden">
+  <div id="modal-confirm" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal-box">
       <div class="modal-head">
         <strong id="confirm-title">Confirm Action</strong>

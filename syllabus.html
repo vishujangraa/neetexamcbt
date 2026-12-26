@@ -1139,12 +1139,16 @@
     flex-shrink: 0;
   }
   .copy-unit-btn.is-empty {
-    opacity: 0.56;
     color: var(--text-dim);
+    border-color: var(--border-control);
+  }
+  .copy-unit-btn:not(.is-empty):not(.copied) {
+    color: var(--accent-bright);
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
   .copy-unit-btn.copied,
   .copy-unit-btn.copied:active {
-    opacity: 1;
     color: var(--ok);
     border-color: var(--ok);
     background: var(--ok-soft);
@@ -1156,7 +1160,6 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .copy-unit-btn:hover:not(.copied) {
-      opacity: 1;
       color: var(--accent-bright);
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -1261,9 +1264,12 @@
     min-height: 30px;
     font-size: 0.76rem;
     color: var(--danger);
-    border-color: var(--danger-border);
+    border-color: rgba(244, 138, 148, 0.62);
     background: var(--danger-soft);
     flex-shrink: 0;
+  }
+  html[data-theme="light"] .del-btn {
+    border-color: rgba(185, 28, 28, 0.60);
   }
   body.edit-mode .del-btn { display: inline-flex; }
 
@@ -1448,6 +1454,15 @@
       width: 44px;
       min-width: 44px;
     }
+    .del-btn {
+      min-width: 44px;
+    }
+    .subtopic-edit-input,
+    .unit-title-input,
+    .unit-sec-input {
+      min-width: 0;
+      max-width: 100%;
+    }
     .pill {
       min-width: 44px;
       justify-content: center;
@@ -1549,17 +1564,12 @@
     }
     .pills {
       width: 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x;
-      padding-bottom: 2px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .pills::-webkit-scrollbar { display: none; }
     .pill {
-      flex: 0 0 auto;
-      padding: 8px 13px;
+      flex: 0 1 auto;
+      padding: 8px 12px;
     }
     #toggleAllCollapseBtn {
       width: 100%;
@@ -1694,7 +1704,7 @@
         <span class="save-dot"></span>
         <span id="saveText">Auto-saved</span>
       </div>
-      <button id="themeBtn" type="button" title="Switch Dark / Light theme">
+      <button id="themeBtn" type="button" title="Switch Dark / Light theme" aria-label="Switch Dark or Light theme">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         <span>Light</span>
       </button>
