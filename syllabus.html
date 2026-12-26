@@ -956,6 +956,41 @@
     background: transparent;
   }
 
+  .copy-unit-btn {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+    color: var(--text-muted);
+    border-color: var(--border);
+    background: transparent;
+    flex-shrink: 0;
+  }
+  .copy-unit-btn.is-empty {
+    opacity: 0.56;
+    color: var(--text-dim);
+  }
+  .copy-unit-btn.copied,
+  .copy-unit-btn.copied:active {
+    opacity: 1;
+    color: var(--ok);
+    border-color: var(--ok-border);
+    background: var(--ok-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .copy-unit-btn:hover:not(.copied) {
+      opacity: 1;
+      color: var(--accent-bright);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .copy-unit-btn.copied:hover {
+      color: var(--ok);
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+    }
+  }
+
   /* Editable inline fields in Edit Mode */
   .inline-edit {
     font-family: inherit;
@@ -1217,8 +1252,12 @@
 
   /* Mobile (~390px) & Touch Hygiene */
   @media (max-width: 768px), (pointer: coarse) {
-    button, .btn, .nav-tab, .pill, .collapse-btn, .hw-toggle-btn, .del-btn, .add-sub-btn, .add-unit-btn {
+    button, .btn, .nav-tab, .pill, .copy-unit-btn, .collapse-btn, .hw-toggle-btn, .del-btn, .add-sub-btn, .add-unit-btn {
       min-height: 44px;
+    }
+    .copy-unit-btn {
+      width: 44px;
+      min-width: 44px;
     }
     .pill {
       min-width: 44px;
@@ -1384,9 +1423,10 @@
 
   @media (max-width: 480px) {
     .unit-controls .rev-group { order: 1; }
-    .unit-controls .collapse-btn { order: 2; margin-left: auto; }
-    .unit-controls .del-btn { order: 3; }
-    .unit-controls .date-input { order: 4; flex: 1 1 100%; }
+    .unit-controls .copy-unit-btn { order: 2; margin-left: auto; }
+    .unit-controls .collapse-btn { order: 3; }
+    .unit-controls .del-btn { order: 4; }
+    .unit-controls .date-input { order: 5; flex: 1 1 100%; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1417,7 +1457,7 @@
       --ok: #059669;
     }
     body { background: #fff !important; color: #111 !important; }
-    .topbar, .toolbar, .header-actions, .collapse-btn, .add-sub-btn, .add-unit-btn, .del-btn, .edit-banner, .toast, .footer-note, .save-status { display: none !important; }
+    .topbar, .toolbar, .header-actions, .copy-unit-btn, .collapse-btn, .add-sub-btn, .add-unit-btn, .del-btn, .edit-banner, .toast, .footer-note, .save-status { display: none !important; }
     .page-header { box-shadow: none !important; border: 1px solid #ccc; background: #fff !important; }
     .unit-card { break-inside: avoid; box-shadow: none !important; margin-bottom: 8px; }
     .unit-card.collapsed .unit-body { display: block !important; }
@@ -1540,7 +1580,7 @@
 
   <div class="legend">
     <span class="legend-item"><span class="swatch-hw"></span><span>High Weightage unit (23 total by default · customizable in Edit Mode)</span></span>
-    <span class="legend-item" style="display:block; line-height:1.45;">Tip: Ticking a unit box checks all its sub-topics. Ticking all sub-topics marks the unit Done. Use <strong>Download Saved HTML</strong> to carry ticks/edits to another device.</span>
+    <span class="legend-item" style="display:block; line-height:1.45;">Tip: Ticking a unit box checks all its sub-topics. Ticking all sub-topics marks the unit Done. Use <strong>Export JSON / Import JSON</strong> to move ticks between phone and laptop (or <strong>Download Saved HTML</strong> for a standalone backup).</span>
   </div>
 
   <main id="syllabusRoot"></main>
@@ -1570,6 +1610,7 @@
 (() => {
   const STORAGE_KEY = "neet2027_interactive_checklist_v1";
   const THEME_KEY = "neet2027_checklist_theme_v1";
+  const HUB_KEY = "neet_ug_hub_v5_data";
   const CHECK_SVG = `<svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg>`;
   const ICONS = {
     chart: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
@@ -1588,6 +1629,7 @@
     chevronRight: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`,
     chevronDown: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`,
     plus: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+    copy: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
     x: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
   };
   function getSubjectIcon(subjId) {
@@ -1683,6 +1725,33 @@
     el.classList.add("show");
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  async function copyTextReliable(text) {
+    if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.fontSize = "16px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus({ preventScroll: true });
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (_) {}
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) return true;
+    } catch (_) {}
+    return false;
   }
 
   function saveState(quiet = false) {
@@ -2053,6 +2122,63 @@
         });
         ctrls.appendChild(dateIn);
 
+        const tickedSubs = unit.subtopics.filter((_, idx) => !!prog.subs[idx]);
+        const canCopy = tickedSubs.length > 0 || (subTotalCount === 0 && !!prog.done);
+        const safeUnitLabel = String(unit.title || unit.code || "Unit").trim();
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-unit-btn" + (canCopy ? "" : " is-empty");
+        copyBtn.innerHTML = ICONS.copy;
+        copyBtn.setAttribute(
+          "aria-label",
+          canCopy
+            ? `Copy ticked sub-topics for ${safeUnitLabel}`
+            : `Copy ticked sub-topics for ${safeUnitLabel} (no sub-topics ticked yet)`
+        );
+        copyBtn.title = canCopy
+          ? (tickedSubs.length > 0
+              ? `Copy ${tickedSubs.length}/${subTotalCount} ticked sub-topics for Command Center`
+              : `Copy ${safeUnitLabel} for Command Center`)
+          : "No ticked sub-topics in this unit yet";
+        copyBtn.addEventListener("click", async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const curTicked = unit.subtopics
+            .filter((_, idx) => !!prog.subs[idx])
+            .map((st) => String(st).trim())
+            .filter(Boolean);
+          const titleLine = String(unit.title || unit.code || "").trim();
+          if (curTicked.length === 0 && !prog.done) {
+            showToast("No ticked sub-topics in this unit yet.");
+            return;
+          }
+          const payload = curTicked.length > 0
+            ? [titleLine, ...curTicked.map((st) => `- ${st}`)].join("\n")
+            : titleLine;
+          if (!payload) {
+            showToast("No ticked sub-topics in this unit yet.");
+            return;
+          }
+          const ok = await copyTextReliable(payload);
+          if (!ok) {
+            showToast("Could not copy to clipboard.");
+            return;
+          }
+          clearTimeout(copyBtn._copiedTimer);
+          copyBtn.classList.add("copied");
+          copyBtn.innerHTML = ICONS.check;
+          copyBtn._copiedTimer = setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.innerHTML = ICONS.copy;
+          }, 1500);
+          showToast(
+            curTicked.length > 0
+              ? `Copied ${titleLine} (${curTicked.length}/${unit.subtopics.length} sub-topics)`
+              : `Copied ${titleLine}`
+          );
+        });
+        ctrls.appendChild(copyBtn);
+
         const colBtn = document.createElement("button");
         colBtn.type = "button";
         colBtn.className = "collapse-btn";
@@ -2274,15 +2400,53 @@
   }
 
   // Theme
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
+  function resolveUnifiedTheme() {
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
+    } catch (_) {}
+    try {
+      const rawHub = localStorage.getItem(HUB_KEY);
+      if (rawHub && rawHub.trim()) {
+        const parsedHub = JSON.parse(rawHub);
+        if (parsedHub && typeof parsedHub === "object" && !Array.isArray(parsedHub)
+            && parsedHub.prefs && typeof parsedHub.prefs.darkMode === "boolean") {
+          return parsedHub.prefs.darkMode ? "dark" : "light";
+        }
+      }
+    } catch (_) {}
+    return "dark";
+  }
+
+  function syncHubThemePref(theme) {
+    try {
+      const rawHub = localStorage.getItem(HUB_KEY);
+      if (!rawHub || !rawHub.trim()) return;
+      const parsedHub = JSON.parse(rawHub);
+      if (!parsedHub || typeof parsedHub !== "object" || Array.isArray(parsedHub)) return;
+      const prevPrefs = (parsedHub.prefs && typeof parsedHub.prefs === "object" && !Array.isArray(parsedHub.prefs))
+        ? parsedHub.prefs
+        : {};
+      parsedHub.prefs = Object.assign({}, prevPrefs, { darkMode: theme === "dark" });
+      localStorage.setItem(HUB_KEY, JSON.stringify(parsedHub));
+    } catch (_) {}
+  }
+
+  function applyTheme(theme, persist = false) {
+    const normalized = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", normalized);
     const meta = document.getElementById("themeColorMeta");
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0c0c12" : "#f5f3fa");
+    if (meta) meta.setAttribute("content", normalized === "dark" ? "#0c0c12" : "#f5f3fa");
     const btn = document.getElementById("themeBtn");
-    btn.innerHTML = theme === "dark"
-      ? `${ICONS.sun}<span>Light</span>`
-      : `${ICONS.moon}<span>Dark</span>`;
-    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+    if (btn) {
+      btn.innerHTML = normalized === "dark"
+        ? `${ICONS.sun}<span>Light</span>`
+        : `${ICONS.moon}<span>Dark</span>`;
+    }
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, normalized); } catch (_) {}
+      syncHubThemePref(normalized);
+    }
   }
 
   // Wire controls
@@ -2352,7 +2516,16 @@
 
   document.getElementById("themeBtn").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme") || "dark";
-    applyTheme(cur === "dark" ? "light" : "dark");
+    applyTheme(cur === "dark" ? "light" : "dark", true);
+  });
+
+  window.addEventListener("pageshow", () => {
+    applyTheme(resolveUnifiedTheme(), false);
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY || e.key === HUB_KEY) {
+      applyTheme(resolveUnifiedTheme(), false);
+    }
   });
 
   document.getElementById("resetBtn").addEventListener("click", () => {
@@ -2423,9 +2596,7 @@
   });
 
   // Init theme
-  let savedTheme = "dark";
-  try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
-  applyTheme(savedTheme);
+  applyTheme(resolveUnifiedTheme(), false);
 
   renderStats();
   renderSyllabus();

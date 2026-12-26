@@ -414,6 +414,11 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 
+    @media (min-width: 1025px) {
+      .hub-stats-grid {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.24fr) minmax(0, 0.84fr) minmax(0, 0.9fr);
+      }
+    }
     @media (max-width: 1024px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -492,7 +497,9 @@
       align-items: center;
       justify-content: center;
     }
-    .stepper-btn:hover { background: var(--surface-hover); }
+    @media (hover: hover) and (pointer: fine) {
+      .stepper-btn:hover { background: var(--surface-hover); }
+    }
     .stepper-input {
       width: 68px;
       text-align: center;
@@ -694,6 +701,7 @@
       align-items: center;
       gap: 8px;
       overflow-x: auto;
+      touch-action: pan-x;
       font-variant-numeric: tabular-nums;
     }
     #exam-subtitle, #pal-subj-label-m, .exam-bar-sub-inner > div {
@@ -831,7 +839,9 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .opt-elim-btn:hover { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
+    @media (hover: hover) and (pointer: fine) {
+      .opt-elim-btn:hover { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
+    }
     .opt-elim-btn.active { background: var(--danger-dark); color: #fff; border-color: var(--danger-dark); }
 
     .exam-footer {
@@ -889,6 +899,7 @@
     .palette-grid {
       padding: 12px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 7px;
@@ -973,7 +984,9 @@
       white-space: nowrap;
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: var(--surface-hover); }
+    @media (hover: hover) and (pointer: fine) {
+      tbody tr:hover { background: var(--surface-hover); }
+    }
     .num { text-align: center; font-variant-numeric: tabular-nums; }
     .right { text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -1001,7 +1014,9 @@
       color: var(--danger-text);
       transition: all 0.12s ease;
     }
-    .ts-chip:hover { background: var(--danger-soft); border-color: var(--danger); }
+    @media (hover: hover) and (pointer: fine) {
+      .ts-chip:hover { background: var(--danger-soft); border-color: var(--danger); }
+    }
 
     .fatigue-card {
       background: var(--surface);
@@ -1149,7 +1164,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .modal-body { padding: 18px; max-height: 75vh; overflow-y: auto; }
+    .modal-body { padding: 18px; max-height: 75vh; overflow-y: auto; overscroll-behavior: contain; }
     .modal-foot {
       padding: 12px 18px;
       background: var(--surface-alt);
@@ -1498,7 +1513,7 @@
             <span id="quick-load-badge" class="badge badge-neutral hidden">No Pack Loaded</span>
           </div>
           <div id="quick-load-sub" style="font-size:12px; color:var(--text-muted);">
-            Upload a single <code>Mock_XX_Pack.json</code> file to auto-load all batches, Mock ID, Lens &amp; Timer &mdash; then tap Launch Exam without touching the 4-batch boxes below.
+            Upload a single <code>Mock_XX_Pack.json</code> file to auto-load all batches, Mock ID, Profile &amp; Timer &mdash; then tap Launch Exam without touching the 4-batch boxes below.
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -1511,7 +1526,7 @@
       </section>
 
       <!-- 4-Card Status Overview Strip -->
-      <section class="grid-4" style="margin-bottom:18px;">
+      <section class="grid-4 hub-stats-grid" style="margin-bottom:18px;">
         <div class="metric-card">
           <div class="metric-label">Next Mock Number</div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -1528,10 +1543,10 @@
         <div class="metric-card">
           <div class="metric-label">Active Paper Profile</div>
           <select id="hub-lens-select" class="select" aria-label="Active Paper Profile" style="font-weight:800;">
-            <option value="A">Profile A &mdash; Balanced NTA Standard (165m)</option>
+            <option value="A">Profile A &mdash; Balanced NTA (165m)</option>
             <option value="B">Profile B &mdash; Physics Shockwave (165m)</option>
-            <option value="C">Profile C &mdash; Lengthy Biology &amp; Traps (165m)</option>
-            <option value="D">Profile D &mdash; Chemistry Curveball (165m)</option>
+            <option value="C">Profile C &mdash; Lengthy Bio &amp; Traps (165m)</option>
+            <option value="D">Profile D &mdash; Chem Curveball (165m)</option>
           </select>
           <div id="hub-lens-desc" class="metric-sub"></div>
         </div>
@@ -1544,7 +1559,7 @@
 
         <div class="metric-card">
           <div class="metric-label">Completed Mocks &amp; Weak Spots</div>
-          <div class="metric-value"><span id="hub-mock-count">0</span> <span style="font-size:13px; font-weight:600; color:var(--text-subtle);">mocks</span></div>
+          <div class="metric-value"><span id="hub-mock-count">0</span> <span id="hub-mock-unit" style="font-size:13px; font-weight:600; color:var(--text-subtle);">mocks</span></div>
           <div id="hub-weak-pills" style="display:flex; gap:5px; flex-wrap:wrap; margin-top:2px;"></div>
         </div>
       </section>
@@ -2158,7 +2173,7 @@
         <div class="card-header">
           <div>
             <strong style="font-size:15px;">Hub Backup &amp; Restore (.json)</strong>
-            <div style="font-size:12px; color:var(--text-muted);">Save a portable backup of all mocks, concepts, syllabus presets, mock counter, and lens.</div>
+            <div style="font-size:12px; color:var(--text-muted);">Save a portable backup of all mocks, concepts, syllabus presets, mock counter, and profile.</div>
           </div>
         </div>
         <div class="card-pad" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -2274,7 +2289,7 @@
         <button type="button" id="btn-backup-x" class="hdr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="margin-top:0; font-size:13px; color:var(--text-muted);">Export everything (completed mocks, anti-repeat concepts, syllabus presets, mock number, and active lens) as a single JSON file, or restore a previous backup.</p>
+        <p style="margin-top:0; font-size:13px; color:var(--text-muted);">Export everything (completed mocks, anti-repeat concepts, syllabus presets, mock number, and active profile) as a single JSON file, or restore a previous backup.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <label class="btn btn-success file-btn">Import Test-Taker Result (.json)<input type="file" id="input-import-maker-result-modal" accept=".json,application/json" /></label>
           <button type="button" id="btn-export-backup-modal" class="btn btn-primary">Export Hub Backup (.json)</button>
@@ -2320,6 +2335,7 @@
       const EMBEDDED_MOCK_PACK = /*__STANDALONE_PACK_START__*/null/*__STANDALONE_PACK_END__*/;
       const IS_STANDALONE = !!(EMBEDDED_MOCK_PACK && Array.isArray(EMBEDDED_MOCK_PACK.questions) && EMBEDDED_MOCK_PACK.questions.length > 0);
       const HUB_KEY = 'neet_ug_hub_v5_data';
+      const THEME_KEY = 'neet2027_checklist_theme_v1';
       const SESSION_KEY = IS_STANDALONE
         ? ('neet_ug_standalone_session_' + String(EMBEDDED_MOCK_PACK.mockId || 'exam'))
         : 'neet_ug_hub_v5_active_session';
@@ -2344,6 +2360,24 @@
         if (typeof raw !== 'string' || !raw.trim()) return null;
         try { return JSON.parse(raw); } catch (e) { return null; }
       }
+
+      function resolveUnifiedTheme() {
+        const savedTheme = safeGet(THEME_KEY);
+        if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
+        const savedHub = safeParseJSON(safeGet(HUB_KEY));
+        if (savedHub && typeof savedHub === 'object' && !Array.isArray(savedHub)
+            && savedHub.prefs && typeof savedHub.prefs.darkMode === 'boolean') {
+          return savedHub.prefs.darkMode ? 'dark' : 'light';
+        }
+        return 'dark';
+      }
+
+      (function applyThemeImmediately() {
+        const initialTheme = resolveUnifiedTheme();
+        document.documentElement.setAttribute('data-theme', initialTheme);
+        const meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', initialTheme === 'dark' ? '#0c0c12' : '#f5f3fa');
+      })();
 
       const $ = (id) => document.getElementById(id);
       const setText = (id, val) => { const el = $(id); if (el) el.textContent = String(val); };
@@ -2595,9 +2629,11 @@
       }
 
       function loadHubData() {
+        const unifiedDark = resolveUnifiedTheme() === 'dark';
         const p = safeParseJSON(safeGet(HUB_KEY));
         if (!p || typeof p !== 'object') {
           hubData = defaultHubData();
+          hubData.prefs.darkMode = unifiedDark;
           return;
         }
         const sd = p.syllabusDraft && typeof p.syllabusDraft === 'object' ? p.syllabusDraft : {};
@@ -2616,7 +2652,7 @@
           },
           syllabusPresets: Array.isArray(p.syllabusPresets) ? p.syllabusPresets : [],
           prefs: {
-            darkMode: !!(p.prefs && p.prefs.darkMode),
+            darkMode: unifiedDark,
             fontSize: (p.prefs && ['sm', 'md', 'lg'].includes(p.prefs.fontSize)) ? p.prefs.fontSize : 'md'
           }
         };
@@ -2764,6 +2800,7 @@
 
         setText('hub-concept-count', hubData.concepts.length);
         setText('hub-mock-count', hubData.history.length);
+        setText('hub-mock-unit', hubData.history.length === 1 ? 'mock' : 'mocks');
 
         const weakWrap = $('hub-weak-pills');
         if (weakWrap) {
@@ -3090,7 +3127,7 @@
           } else {
             quickCard.classList.remove('loaded');
             quickBadge.classList.add('hidden');
-            setText('quick-load-sub', 'Upload a single Mock_XX_Pack.json file to auto-load all batches, Mock ID, Lens & Timer — then tap Launch Exam without touching the 4-batch boxes below.');
+            setText('quick-load-sub', 'Upload a single Mock_XX_Pack.json file to auto-load all batches, Mock ID, Profile & Timer — then tap Launch Exam without touching the 4-batch boxes below.');
             quickLaunch.classList.add('hidden');
           }
         }
@@ -3170,7 +3207,9 @@
           + '<html lang="en" data-theme="dark">\n'
           + '<head>\n'
           + '  <meta charset="UTF-8" />\n'
-          + '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n'
+          + '  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n'
+          + '  <meta name="color-scheme" content="dark light" />\n'
+          + '  <meta name="theme-color" content="#0c0c12" id="themeColorMeta" />\n'
           + '  <title>' + docTitle + '</title>\n'
           + '  <style>' + PRISTINE_STYLE_TEXT + '</style>\n'
           + '</head>\n'
@@ -4679,9 +4718,13 @@
                 phy: sd.phy || '', chem: sd.chem || '', bio: sd.bio || '', single: sd.single || '', extra: sd.extra || ''
               },
               syllabusPresets: Array.isArray(candidate.syllabusPresets) ? candidate.syllabusPresets : [],
-              prefs: candidate.prefs || hubData.prefs
+              prefs: {
+                darkMode: (candidate.prefs && typeof candidate.prefs.darkMode === 'boolean') ? candidate.prefs.darkMode : hubData.prefs.darkMode,
+                fontSize: (candidate.prefs && ['sm', 'md', 'lg'].includes(candidate.prefs.fontSize)) ? candidate.prefs.fontSize : hubData.prefs.fontSize
+              }
             };
             saveHubData();
+            safeSet(THEME_KEY, hubData.prefs.darkMode ? 'dark' : 'light');
             applyPreferences();
             renderSyllabusUI();
             renderPresets();
@@ -4706,10 +4749,24 @@
         const toggleDark = () => {
           hubData.prefs.darkMode = !hubData.prefs.darkMode;
           saveHubData();
+          safeSet(THEME_KEY, hubData.prefs.darkMode ? 'dark' : 'light');
           applyPreferences();
         };
         on('btn-toggle-dark', 'click', toggleDark);
         on('btn-exam-dark', 'click', toggleDark);
+
+        window.addEventListener('pageshow', () => {
+          const unifiedTheme = resolveUnifiedTheme();
+          hubData.prefs.darkMode = (unifiedTheme === 'dark');
+          applyPreferences();
+        });
+        window.addEventListener('storage', (e) => {
+          if (e.key === THEME_KEY || e.key === HUB_KEY) {
+            const unifiedTheme = resolveUnifiedTheme();
+            hubData.prefs.darkMode = (unifiedTheme === 'dark');
+            applyPreferences();
+          }
+        });
 
         document.querySelectorAll('.font-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
