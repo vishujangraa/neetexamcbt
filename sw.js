@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neet-cbt-hub-v11';
+const CACHE_NAME = 'neet-cbt-hub-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
